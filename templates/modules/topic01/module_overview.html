@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Module 1: Electronics Fundamentals{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/module_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+<nav>
+    <a href="{% url 'modules:index' %}">🏠 Home</a> |
+    <a href="resistor_color_bands.html">Resistor Colors</a> |
+    <a href="fourthBand.html">Tolerance</a> |
+    <a href="voltage_current_resistance.html">V/I/R</a> |
+    <a href="electronic_components.html">Components</a> |
+    <a href="circuit_diagrams.html">Diagrams</a>
+</nav>
+
+<h1>⚡ Module 1: Electronics Fundamentals</h1>
+
+<div class="intro-box">
+    <p>Welcome to the <strong>Foundation of Electronics</strong>!</p>
+    <p>Before we jump into Arduino coding, we need to understand the basic building blocks of electricity. Think
+        of this module as learning the alphabet before writing a story.</p>
+</div>
+
+<h2>📚 Topics Covered</h2>
+
+<div class="module-grid">
+    <a href="{% url 'modules:topic01_voltage' %}" class="module-card">
+        <div class="card-icon">🌊</div>
+        <div class="card-title">Voltage, Current & Resistance</div>
+        <div class="card-desc">The "Big Three" concepts using water analogies. Learn Ohm's Law!</div>
+    </a>
+
+    <a href="{% url 'modules:topic01_resistor' %}" class="module-card">
+        <div class="card-icon">🌈</div>
+        <div class="card-title">Resistor Color Codes</div>
+        <div class="card-desc">Learn how to read resistor values by decoding their color bands.</div>
+    </a>
+
+    <a href="{% url 'modules:topic01_tolerance' %}" class="module-card">
+        <div class="card-icon">📏</div>
+        <div class="card-title">Tolerance (4th Band)</div>
+        <div class="card-desc">Understanding accuracy and what the gold/silver band means.</div>
+    </a>
+
+    <a href="{% url 'modules:topic01_components' %}" class="module-card">
+        <div class="card-icon">🛠️</div>
+        <div class="card-title">Common Components</div>
+        <div class="card-desc">Meet the team: LEDs, Capacitors, Transistors, and more.</div>
+    </a>
+
+    <a href="{% url 'modules:topic01_diagrams' %}" class="module-card">
+        <div class="card-icon">🗺️</div>
+        <div class="card-title">Circuit Diagrams</div>
+        <div class="card-desc">How to read schematic symbols and understand circuit maps.</div>
+    </a>
+</div>
+
+<div style="text-align: center; margin-top: 30px;">
+    <a href="{% url 'modules:topic01_voltage' %}"
+        style="background: #667eea; color: white; padding: 15px 30px; text-decoration: none; border-radius: 30px; font-size: 20px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">Start
+        Learning Now →</a>
+</div>
+{% endblock %}

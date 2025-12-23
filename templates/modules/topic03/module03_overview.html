@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Module 3: Motors & Movement{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/module03_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+{% include 'modules/topic03/nav_snippet.html' %}
+
+<h1>🤖 Module 3: Motors & Movement</h1>
+<div class="subtitle">Making Things Move with Arduino!</div>
+
+<div class="intro-box">
+    <h2 style="color: #667eea; margin-top: 0;">🎯 What You'll Learn</h2>
+    <p><strong>In this module, you'll discover how to make things move and sense their environment!</strong></p>
+    <p>Imagine building robots that can:</p>
+    <ul style="font-size: 18px;">
+        <li><strong>🎯 Point and move precisely</strong> - Using servo motors</li>
+        <li><strong>🚗 Drive forward and backward</strong> - Using DC motors with drivers</li>
+        <li><strong>👀 See distances</strong> - Using ultrasonic sensors (like bat echolocation!)</li>
+        <li><strong>🚨 Respond to the world</strong> - Combining sensors with motors and alerts</li>
+    </ul>
+</div>
+
+<div class="learning-outcomes">
+    <h3>✅ By the end of this module, you will be able to:</h3>
+    <ul>
+        <li>Control servo motors to move to specific angles (0-180 degrees)</li>
+        <li>Understand why motor drivers are needed and how to use them safely</li>
+        <li>Control DC motor speed and direction using PWM</li>
+        <li>Measure distances using ultrasonic sensors (like robot eyes!)</li>
+        <li>Build a complete "Distance Warning System" (parking sensor) combining LEDs, buzzer, and ultrasonic sensor!
+        </li>
+    </ul>
+</div>
+
+<h2 style="color: #764ba2; text-align: center; margin-top: 40px;">📚 Lesson Plan</h2>
+
+<div class="module-grid">
+    <!-- Lesson 1 -->
+    <a href="{% url 'modules:topic03_servo' %}" class="lesson-card">
+        <div class="card-icon">🎯</div>
+        <div class="card-title">Lesson 1: Servo Motors</div>
+        <div class="card-desc">Learn to control precise movements and positions with servo motors.</div>
+    </a>
+
+    <!-- Lesson 2 -->
+    <a href="{% url 'modules:topic03_dc' %}" class="lesson-card">
+        <div class="card-icon">⚙️</div>
+        <div class="card-title">Lesson 2: DC Motors & Drivers</div>
+        <div class="card-desc">Control motor speed and direction using motor drivers safely.</div>
+    </a>
+
+    <!-- Lesson 3 -->
+    <a href="{% url 'modules:topic03_ultrasonic' %}" class="lesson-card">
+        <div class="card-icon">📡</div>
+        <div class="card-title">Lesson 3: Ultrasonic Sensors</div>
+        <div class="card-desc">Measure distances like a robot using sound waves!</div>
+    </a>
+
+    <!-- Final Project -->
+    <a href="{% url 'modules:topic03_project' %}" class="lesson-card project-card">
+        <div class="card-icon">🚨</div>
+        <div class="card-title">Final Project: Parking Sensor</div>
+        <div class="card-desc">Build a distance warning system with LEDs and buzzer that beeps faster as objects get
+            closer!</div>
+    </a>
+</div>
+
+<div
+    style="text-align: center; margin-top: 40px; padding: 25px; background: #667eea; color: white; border-radius: 15px;">
+    <h3>🚀 Ready to Make Things Move?</h3>
+    <p style="font-size: 20px;">Click on Lesson 1 above to start learning about servo motors!</p>
+</div>
+{% endblock %}

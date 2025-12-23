@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Common Electronic Components{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/module_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+<nav>
+    <a href="{% url 'modules:index' %}">🏠 Home</a> |
+    <a href="{% url 'modules:topic01_resistor' %}">Resistor Colors</a> |
+    <a href="{% url 'modules:topic01_tolerance' %}">Tolerance</a> |
+    <a href="{% url 'modules:topic01_voltage' %}">V/I/R</a> |
+    <a href="{% url 'modules:topic01_components' %}">Components</a> |
+    <a href="{% url 'modules:topic01_diagrams' %}">Diagrams</a>
+</nav>
+
+<h1>🛠️ Common Electronic Components</h1>
+<p style="text-align: center; font-size: 20px;"><strong>Meet the team inside your gadgets!</strong></p>
+
+<div class="component-grid">
+    <!-- Resistor -->
+    <div class="component-card">
+        <span class="comp-icon">Ω</span>
+        <!-- Using hotdog as resistor shape approximation or just a generic shape -->
+        <div class="comp-title">Resistor</div>
+        <div class="comp-desc">
+            Limits the flow of current. Like a pinch in a hose.<br>
+            <strong>Use:</strong> Protects LEDs, controls volume.
+        </div>
+    </div>
+
+    <!-- Capacitor -->
+    <div class="component-card">
+        <span class="comp-icon">🔋</span>
+        <div class="comp-title">Capacitor</div>
+        <div class="comp-desc">
+            Stores electricity for a short time. Like a tiny battery.<br>
+            <strong>Use:</strong> Smooths out power, blinks lights.
+        </div>
+    </div>
+
+    <!-- LED -->
+    <div class="component-card">
+        <span class="comp-icon">💡</span>
+        <div class="comp-title">LED</div>
+        <div class="comp-desc">
+            Light Emitting Diode. Lights up when current flows.<br>
+            <strong>Use:</strong> Indicators, screens, lighting.
+        </div>
+    </div>
+
+    <!-- Transistor -->
+    <div class="component-card">
+        <span class="comp-icon">🎛️</span>
+        <div class="comp-title">Transistor</div>
+        <div class="comp-desc">
+            An electronic switch or amplifier.<br>
+            <strong>Use:</strong> Turning things on/off, computers (billions of them!).
+        </div>
+    </div>
+
+    <!-- Battery -->
+    <div class="component-card">
+        <span class="comp-icon">⚡</span>
+        <div class="comp-title">Battery</div>
+        <div class="comp-desc">
+            Provides the power (Voltage).<br>
+            <strong>Use:</strong> Power source for portable electronics.
+        </div>
+    </div>
+
+    <!-- Switch -->
+    <div class="component-card">
+        <span class="comp-icon">🔌</span>
+        <div class="comp-title">Switch</div>
+        <div class="comp-desc">
+            Connects or breaks the circuit.<br>
+            <strong>Use:</strong> Turning devices on and off.
+        </div>
+    </div>
+</div>
+{% endblock %}

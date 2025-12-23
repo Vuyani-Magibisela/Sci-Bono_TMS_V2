@@ -1,0 +1,423 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}DC Motors & Drivers{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/module03_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+{% include 'modules/topic03/nav_snippet.html' %}
+
+<h1>⚙️ Lesson 2: DC Motors & Motor Drivers</h1>
+<p style="text-align: center; font-size: 20px;"><strong>Learn to control motor speed and direction safely!</strong></p>
+
+<h2>🤔 What is a DC Motor?</h2>
+<div class="concept-box">
+    <p><strong>DC Motor = Direct Current Motor</strong></p>
+    <p>Unlike servos that move to specific positions, DC motors <strong>spin continuously</strong>!</p>
+    <ul style="font-size: 18px;">
+        <li>Perfect for: wheels, fans, pumps, conveyors</li>
+        <li>Can spin clockwise (CW) or counter-clockwise (CCW)</li>
+        <li>Speed can be controlled from 0% to 100%</li>
+        <li>Used in RC cars, robots, drones, and toys!</li>
+    </ul>
+</div>
+
+<h2>❌ Why Can't We Connect Motors Directly to Arduino?</h2>
+<div class="danger-box">
+    <h3 style="margin-top: 0;">⚠️ DANGER: Never Connect Motors Directly to Arduino Pins!</h3>
+    <p><strong>Arduino pins can only provide ~40mA of current.</strong></p>
+    <p><strong>DC motors need 100mA to 1000mA or MORE!</strong></p>
+    <p style="margin-top: 15px;"><strong>What happens if you connect directly:</strong></p>
+    <ul style="font-size: 16px;">
+        <li>❌ Arduino can be damaged or destroyed</li>
+        <li>❌ Motor won't work properly (not enough power)</li>
+        <li>❌ Other components might malfunction</li>
+        <li>❌ USB port on your computer could be damaged!</li>
+    </ul>
+    <p style="font-size: 22px; margin-top: 20px; color: #dc3545;"><strong>SOLUTION: Use a Motor Driver!</strong></p>
+</div>
+
+<h2>🛡️ What is a Motor Driver?</h2>
+<div class="concept-box">
+    <p><strong>A motor driver acts as a "middleman" between Arduino and the motor.</strong></p>
+    <p style="margin-top: 15px;"><strong>Think of it like:</strong></p>
+    <p>🎮 You (Arduino) → 📣 Megaphone (Motor Driver) → ⚙️ Motor</p>
+    <p style="margin-top: 15px;"><strong>The motor driver:</strong></p>
+    <ul style="font-size: 18px;">
+        <li>✅ Takes low-power signals from Arduino</li>
+        <li>✅ Switches high-power from battery to motor</li>
+        <li>✅ Controls direction (forward/backward)</li>
+        <li>✅ Protects Arduino from motor current</li>
+        <li>✅ Can handle high voltages (up to 12V or more!)</li>
+    </ul>
+</div>
+
+<h2>🔧 Popular Motor Driver: L298N</h2>
+<div class="concept-box">
+    <p><strong>The L298N is one of the most popular motor drivers for Arduino projects!</strong></p>
+    <table>
+        <tr>
+            <th>Feature</th>
+            <th>Specification</th>
+        </tr>
+        <tr>
+            <td>Number of Motors</td>
+            <td>Can control <strong>2 DC motors</strong> independently</td>
+        </tr>
+        <tr>
+            <td>Voltage Range</td>
+            <td>5V - 35V (motor power)</td>
+        </tr>
+        <tr>
+            <td>Current per Channel</td>
+            <td>Up to 2A continuous (3A peak)</td>
+        </tr>
+        <tr>
+            <td>Speed Control</td>
+            <td>Yes (using PWM)</td>
+        </tr>
+        <tr>
+            <td>Direction Control</td>
+            <td>Yes (forward/backward/stop)</td>
+        </tr>
+        <tr>
+            <td>Built-in Regulator</td>
+            <td>5V output for Arduino (if motor voltage is 7-12V)</td>
+        </tr>
+    </table>
+</div>
+
+<h2>📍 L298N Pinout Explained</h2>
+<div class="circuit-diagram">
+    <h3 style="color: #667eea;">L298N Motor Driver Pinout</h3>
+    <svg width="700" height="500" style="max-width: 100%;">
+        <!-- L298N Board -->
+        <rect x="200" y="100" width="300" height="300" fill="#4CAF50" stroke="#333" stroke-width="4" rx="10" />
+        <text x="350" y="140" fill="white" font-size="24" text-anchor="middle" font-weight="bold">L298N</text>
+        <text x="350" y="165" fill="white" font-size="16" text-anchor="middle">Motor Driver</text>
+
+        <!-- Motor A outputs (left side) -->
+        <rect x="150" y="180" width="50" height="30" fill="#FFD700" stroke="#333" stroke-width="2" rx="5" />
+        <text x="175" y="200" fill="#333" font-size="12" text-anchor="middle" font-weight="bold">OUT1</text>
+        <rect x="150" y="230" width="50" height="30" fill="#FFD700" stroke="#333" stroke-width="2" rx="5" />
+        <text x="175" y="250" fill="#333" font-size="12" text-anchor="middle" font-weight="bold">OUT2</text>
+        <text x="100" y="225" font-size="14" font-weight="bold">Motor A</text>
+
+        <!-- Motor B outputs (right side) -->
+        <rect x="500" y="180" width="50" height="30" fill="#FFD700" stroke="#333" stroke-width="2" rx="5" />
+        <text x="525" y="200" fill="#333" font-size="12" text-anchor="middle" font-weight="bold">OUT3</text>
+        <rect x="500" y="230" width="50" height="30" fill="#FFD700" stroke="#333" stroke-width="2" rx="5" />
+        <text x="525" y="250" fill="#333" font-size="12" text-anchor="middle" font-weight="bold">OUT4</text>
+        <text x="600" y="225" font-size="14" font-weight="bold">Motor B</text>
+
+        <!-- Power inputs (top) -->
+        <circle cx="250" cy="80" r="8" fill="#FF0000" />
+        <text x="250" y="65" font-size="12" text-anchor="middle" font-weight="bold">+12V</text>
+        <circle cx="300" cy="80" r="8" fill="#000" />
+        <text x="300" y="65" font-size="12" text-anchor="middle" font-weight="bold">GND</text>
+        <circle cx="350" cy="80" r="8" fill="#0066cc" />
+        <text x="350" y="65" font-size="12" text-anchor="middle" font-weight="bold">5V out</text>
+
+        <!-- Control pins (bottom) -->
+        <circle cx="240" cy="420" r="6" fill="#667eea" />
+        <text x="240" y="445" font-size="11" text-anchor="middle" font-weight="bold">IN1</text>
+        <circle cx="280" cy="420" r="6" fill="#667eea" />
+        <text x="280" y="445" font-size="11" text-anchor="middle" font-weight="bold">IN2</text>
+        <circle cx="320" cy="420" r="6" fill="#667eea" />
+        <text x="320" y="445" font-size="11" text-anchor="middle" font-weight="bold">IN3</text>
+        <circle cx="360" cy="420" r="6" fill="#667eea" />
+        <text x="360" y="445" font-size="11" text-anchor="middle" font-weight="bold">IN4</text>
+        <circle cx="420" cy="420" r="6" fill="#FFA500" />
+        <text x="420" y="445" font-size="11" text-anchor="middle" font-weight="bold">ENA</text>
+        <circle cx="460" cy="420" r="6" fill="#FFA500" />
+        <text x="460" y="445" font-size="11" text-anchor="middle" font-weight="bold">ENB</text>
+
+        <!-- Labels -->
+        <text x="200" y="50" font-size="14" font-weight="bold">Power Supply</text>
+        <text x="300" y="470" font-size="14" font-weight="bold">Arduino Control Pins</text>
+    </svg>
+</div>
+
+<div class="success-box">
+    <h4>Pin Connections Explained:</h4>
+    <table>
+        <tr>
+            <th>Pin</th>
+            <th>Connection</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td><strong>+12V</strong></td>
+            <td>Battery positive (6-12V)</td>
+            <td>Power for motors</td>
+        </tr>
+        <tr>
+            <td><strong>GND</strong></td>
+            <td>Battery GND + Arduino GND</td>
+            <td>Common ground (IMPORTANT!)</td>
+        </tr>
+        <tr>
+            <td><strong>5V out</strong></td>
+            <td>Arduino 5V (optional)</td>
+            <td>Can power Arduino from battery</td>
+        </tr>
+        <tr>
+            <td><strong>ENA</strong></td>
+            <td>Arduino PWM pin (e.g., Pin 5)</td>
+            <td>Motor A speed control (0-255)</td>
+        </tr>
+        <tr>
+            <td><strong>IN1</strong></td>
+            <td>Arduino digital pin (e.g., Pin 2)</td>
+            <td>Motor A direction bit 1</td>
+        </tr>
+        <tr>
+            <td><strong>IN2</strong></td>
+            <td>Arduino digital pin (e.g., Pin 3)</td>
+            <td>Motor A direction bit 2</td>
+        </tr>
+        <tr>
+            <td><strong>ENB</strong></td>
+            <td>Arduino PWM pin (e.g., Pin 6)</td>
+            <td>Motor B speed control (0-255)</td>
+        </tr>
+        <tr>
+            <td><strong>IN3</strong></td>
+            <td>Arduino digital pin (e.g., Pin 7)</td>
+            <td>Motor B direction bit 1</td>
+        </tr>
+        <tr>
+            <td><strong>IN4</strong></td>
+            <td>Arduino digital pin (e.g., Pin 8)</td>
+            <td>Motor B direction bit 2</td>
+        </tr>
+        <tr>
+            <td><strong>OUT1, OUT2</strong></td>
+            <td>Motor A wires</td>
+            <td>Connect to Motor A</td>
+        </tr>
+        <tr>
+            <td><strong>OUT3, OUT4</strong></td>
+            <td>Motor B wires</td>
+            <td>Connect to Motor B</td>
+        </tr>
+    </table>
+</div>
+
+<h2>🔄 Understanding Motor Direction Control</h2>
+<div class="concept-box">
+    <p><strong>By setting IN1 and IN2 to different combinations, we control Motor A's direction:</strong></p>
+</div>
+
+<div class="direction-demo">
+    <div class="direction-card">
+        <h3 style="color: #28a745;">FORWARD</h3>
+        <p><strong>IN1:</strong> HIGH<br><strong>IN2:</strong> LOW</p>
+        <p style="margin-top: 10px;">→ Motor spins clockwise</p>
+    </div>
+    <div class="direction-card">
+        <h3 style="color: #0066cc;">BACKWARD</h3>
+        <p><strong>IN1:</strong> LOW<br><strong>IN2:</strong> HIGH</p>
+        <p style="margin-top: 10px;">← Motor spins counter-clockwise</p>
+    </div>
+    <div class="direction-card">
+        <h3 style="color: #dc3545;">STOP</h3>
+        <p><strong>IN1:</strong> LOW<br><strong>IN2:</strong> LOW</p>
+        <p style="margin-top: 10px;">⏹️ Motor stops</p>
+    </div>
+</div>
+
+<h2>🔌 Complete Circuit: Single Motor</h2>
+<div class="circuit-diagram">
+    <h3 style="color: #667eea;">Wiring Diagram: L298N with One Motor</h3>
+    <p style="font-size: 14px; color: #666;">Motor A only (simplified)</p>
+    <svg width="700" height="400" style="max-width: 100%;">
+        <!-- Arduino -->
+        <rect x="30" y="150" width="140" height="150" fill="#667eea" stroke="#333" stroke-width="3" rx="5" />
+        <text x="100" y="185" fill="white" font-size="16" text-anchor="middle" font-weight="bold">ARDUINO</text>
+
+        <!-- Pins -->
+        <circle cx="170" cy="200" r="4" fill="#FFA500" />
+        <text x="190" y="205" font-size="12">Pin 5 (ENA)</text>
+        <circle cx="170" cy="220" r="4" fill="#667eea" />
+        <text x="190" y="225" font-size="12">Pin 2 (IN1)</text>
+        <circle cx="170" cy="240" r="4" fill="#667eea" />
+        <text x="190" y="245" font-size="12">Pin 3 (IN2)</text>
+        <circle cx="170" cy="280" r="4" fill="#000" />
+        <text x="190" y="285" font-size="12">GND</text>
+
+        <!-- L298N -->
+        <rect x="320" y="120" width="150" height="200" fill="#4CAF50" stroke="#333" stroke-width="3" rx="5" />
+        <text x="395" y="150" fill="white" font-size="16" text-anchor="middle" font-weight="bold">L298N</text>
+
+        <!-- L298N pins -->
+        <circle cx="320" cy="190" r="4" fill="#FFA500" />
+        <text x="290" y="195" font-size="11" text-anchor="end">ENA</text>
+        <circle cx="320" cy="210" r="4" fill="#667eea" />
+        <text x="290" y="215" font-size="11" text-anchor="end">IN1</text>
+        <circle cx="320" cy="230" r="4" fill="#667eea" />
+        <text x="290" y="235" font-size="11" text-anchor="end">IN2</text>
+        <circle cx="320" cy="280" r="4" fill="#000" />
+        <text x="290" y="285" font-size="11" text-anchor="end">GND</text>
+
+        <!-- Motor outputs -->
+        <circle cx="470" cy="200" r="4" fill="#FFD700" />
+        <text x="490" y="205" font-size="11">OUT1</text>
+        <circle cx="470" cy="220" r="4" fill="#FFD700" />
+        <text x="490" y="225" font-size="11">OUT2</text>
+
+        <!-- Battery -->
+        <rect x="380" y="40" width="80" height="50" fill="#FF6B6B" stroke="#333" stroke-width="2" rx="5" />
+        <text x="420" y="65" fill="white" font-size="14" text-anchor="middle" font-weight="bold">9V</text>
+        <text x="420" y="80" fill="white" font-size="12" text-anchor="middle">Battery</text>
+        <circle cx="370" cy="140" r="4" fill="#FF0000" />
+        <text x="350" y="145" font-size="11" text-anchor="end">+12V</text>
+
+        <!-- Motor -->
+        <circle cx="600" cy="210" r="35" fill="#ddd" stroke="#333" stroke-width="3" />
+        <text x="600" y="220" fill="#333" font-size="14" text-anchor="middle" font-weight="bold">MOTOR</text>
+
+        <!-- Wiring (simplified) -->
+        <line x1="170" y="200" x2="320" y2="190" stroke="#FFA500" stroke-width="2" />
+        <line x1="170" y1="220" x2="320" y2="210" stroke="#667eea" stroke-width="2" />
+        <line x1="170" y1="240" x2="320" y2="230" stroke="#667eea" stroke-width="2" />
+        <line x1="170" y1="280" x2="320" y2="280" stroke="#000" stroke-width="2" />
+        <line x1="420" y1="90" x2="420" y2="110" stroke="#FF0000" stroke-width="2" />
+        <line x1="420" y1="110" x2="370" y2="140" stroke="#FF0000" stroke-width="2" />
+        <line x1="470" y1="200" x2="565" y2="200" stroke="#FFD700" stroke-width="2" />
+        <line x1="470" y1="220" x2="565" y2="220" stroke="#FFD700" stroke-width="2" />
+    </svg>
+</div>
+
+<h2>💻 Arduino Code: Basic Motor Control</h2>
+<div class="code-box">
+    <pre><code>// Motor A pins
+const int ENA = 5;   // PWM pin for speed control
+const int IN1 = 2;   // Direction control 1
+const int IN2 = 3;   // Direction control 2
+
+void setup() {
+  // Set all motor pins as outputs
+  pinMode(ENA, OUTPUT);
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+}
+
+void loop() {
+  // FORWARD at full speed
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  analogWrite(ENA, 255);  // Full speed (0-255)
+  delay(2000);
+  
+  // STOP
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  delay(1000);
+  
+  // BACKWARD at half speed
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  analogWrite(ENA, 128);  // Half speed
+  delay(2000);
+  
+  // STOP
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  delay(1000);
+}</code></pre>
+</div>
+
+<h2>🎮 Advanced: Create Motor Control Functions</h2>
+<div class="code-box">
+    <pre><code>const int ENA = 5;
+const int IN1 = 2;
+const int IN2 = 3;
+
+void setup() {
+  pinMode(ENA, OUTPUT);
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+}
+
+// Function to move motor forward
+void motorForward(int speed) {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  analogWrite(ENA, speed);  // speed: 0-255
+}
+
+// Function to move motor backward
+void motorBackward(int speed) {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  analogWrite(ENA, speed);
+}
+
+// Function to stop motor
+void motorStop() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  analogWrite(ENA, 0);
+}
+
+void loop() {
+  // Use the functions!
+  motorForward(200);   // Forward at 200/255 speed
+  delay(2000);
+  
+  motorStop();
+  delay(500);
+  
+  motorBackward(150);  // Backward at 150/255 speed
+  delay(2000);
+  
+  motorStop();
+  delay(500);
+}</code></pre>
+</div>
+
+<h2>🎯 Practice Challenges</h2>
+<div class="practice-box">
+    <h3>Challenge 1: Speed Ramping</h3>
+    <p>Make the motor gradually speed up and slow down:</p>
+    <ul>
+        <li>Start at speed 0</li>
+        <li>Gradually increase to 255</li>
+        <li>Gradually decrease back to 0</li>
+        <li>Use a for loop!</li>
+    </ul>
+</div>
+
+<div class="practice-box">
+    <h3>Challenge 2: Button-Controlled Motor</h3>
+    <p>Control motor with 3 buttons:</p>
+    <ul>
+        <li>Button 1: Forward</li>
+        <li>Button 2: Backward</li>
+        <li>Button 3: Stop</li>
+    </ul>
+</div>
+
+<div class="practice-box">
+    <h3>Challenge 3: Potentiometer Speed Control</h3>
+    <p>Use a potentiometer to control motor speed:</p>
+    <ul>
+        <li>Read analog value from potentiometer</li>
+        <li>Map to speed (0-255)</li>
+        <li>Add button to toggle direction</li>
+    </ul>
+</div>
+
+<div
+    style="text-align: center; margin-top: 30px; padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+    <h3>🎉 Excellent!</h3>
+    <p>You now know how to control DC motors safely with motor drivers!</p>
+    <a href="{% url 'modules:topic03_ultrasonic' %}"
+        style="color: #FFD700; font-size: 20px; font-weight: bold; text-decoration: underline;">Next: Learn About
+        Ultrasonic Sensors →</a>
+</div>
+{% endblock %}

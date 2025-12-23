@@ -1,0 +1,398 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Servo Motors{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/module03_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+{% include 'modules/topic03/nav_snippet.html' %}
+
+<h1>🎯 Lesson 1: Servo Motors</h1>
+<p style="text-align: center; font-size: 20px;"><strong>Learn to control precise movements and positions!</strong></p>
+
+<h2>🤔 What is a Servo Motor?</h2>
+<div class="concept-box">
+    <p><strong>A servo motor is a special motor that can move to EXACT positions!</strong></p>
+    <ul style="font-size: 18px;">
+        <li>Unlike regular motors that just spin continuously, servos can stop at specific angles</li>
+        <li>Most hobby servos can rotate from <strong>0° to 180°</strong> (half a circle)</li>
+        <li>Perfect for: robot arms, steering mechanisms, camera mounts, door locks</li>
+    </ul>
+    <p style="margin-top: 20px;"><strong>Think of it like:</strong></p>
+    <p>🕐 A clock hand that you can tell to point at any hour!<br>
+        🚪 A door that you can open to any angle you want!<br>
+        👋 Your arm that can bend to precise positions!</p>
+</div>
+
+<h2>📐 Understanding Servo Angles</h2>
+<div class="servo-visual">
+    <h3 style="color: #667eea;">Servo Rotation Range: 0° to 180°</h3>
+    <svg width="500" height="300" style="max-width: 100%;">
+        <!-- Arc showing rotation range -->
+        <path d="M 100,200 A 150,150 0 0,1 400,200" fill="none" stroke="#667eea" stroke-width="5" />
+
+        <!-- Center point -->
+        <circle cx="250" cy="200" r="8" fill="#333" />
+
+        <!-- 0 degree position -->
+        <line x1="250" y1="200" x2="100" y2="200" stroke="#dc3545" stroke-width="4" />
+        <text x="80" y="210" font-size="20" font-weight="bold" fill="#dc3545">0°</text>
+
+        <!-- 90 degree position -->
+        <line x1="250" y1="200" x2="250" y2="50" stroke="#28a745" stroke-width="4" />
+        <text x="260" y="45" font-size="20" font-weight="bold" fill="#28a745">90°</text>
+
+        <!-- 180 degree position -->
+        <line x1="250" y1="200" x2="400" y2="200" stroke="#0066cc" stroke-width="4" />
+        <text x="410" y="210" font-size="20" font-weight="bold" fill="#0066cc">180°</text>
+
+        <!-- Labels -->
+        <text x="250" y="280" font-size="18" text-anchor="middle" font-weight="bold">Servo Horn (the part that
+            moves)</text>
+    </svg>
+</div>
+
+<div class="angle-demo">
+    <div class="angle-card">
+        <h3 style="color: #dc3545;">0°</h3>
+        <p><strong>Far Left</strong></p>
+        <p>Minimum position</p>
+    </div>
+    <div class="angle-card">
+        <h3 style="color: #ffc107;">45°</h3>
+        <p><strong>Quarter Turn</strong></p>
+        <p>Slightly left</p>
+    </div>
+    <div class="angle-card">
+        <h3 style="color: #28a745;">90°</h3>
+        <p><strong>Center</strong></p>
+        <p>Middle position</p>
+    </div>
+    <div class="angle-card">
+        <h3 style="color: #0066cc;">135°</h3>
+        <p><strong>Three-Quarter</strong></p>
+        <p>Slightly right</p>
+    </div>
+    <div class="angle-card">
+        <h3 style="color: #8B00FF;">180°</h3>
+        <p><strong>Far Right</strong></p>
+        <p>Maximum position</p>
+    </div>
+</div>
+
+<h2>🔌 Servo Motor Wiring</h2>
+<div class="concept-box">
+    <p><strong>Servo motors have 3 wires:</strong></p>
+    <table>
+        <tr>
+            <th>Wire Color</th>
+            <th>Connection</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td><strong style="color: #8B4513;">Brown/Black</strong></td>
+            <td>GND</td>
+            <td>Ground (negative)</td>
+        </tr>
+        <tr>
+            <td><strong style="color: #FF0000;">Red</strong></td>
+            <td>5V</td>
+            <td>Power (positive)</td>
+        </tr>
+        <tr>
+            <td><strong style="color: #FFA500;">Orange/Yellow/White</strong></td>
+            <td>Digital Pin</td>
+            <td>Signal (control)</td>
+        </tr>
+    </table>
+</div>
+
+<div class="warning-box">
+    <h3 style="margin-top: 0;">⚠️ Important Power Considerations!</h3>
+    <p><strong>Small servos (SG90, 9g):</strong> Can be powered directly from Arduino 5V pin</p>
+    <p><strong>Larger servos:</strong> Need external power supply (battery pack)</p>
+    <p><strong>Why?</strong> Servos can draw a lot of current, which might overwhelm Arduino's power supply!</p>
+    <p style="margin-top: 15px;"><strong>Rule of thumb:</strong></p>
+    <ul style="font-size: 16px;">
+        <li>1 small servo → Arduino power is OK</li>
+        <li>2+ servos OR large servo → Use external power</li>
+        <li>Always connect GND of external power to Arduino GND!</li>
+    </ul>
+</div>
+
+<h2>🔧 Circuit Diagram: Single Servo</h2>
+<div class="circuit-diagram">
+    <h3 style="color: #667eea;">Connecting a Servo Motor</h3>
+    <svg width="600" height="400" style="max-width: 100%;">
+        <!-- Arduino -->
+        <rect x="30" y="150" width="160" height="150" fill="#667eea" stroke="#333" stroke-width="3" rx="5" />
+        <text x="110" y="190" fill="white" font-size="20" text-anchor="middle" font-weight="bold">ARDUINO</text>
+
+        <!-- Pins -->
+        <circle cx="190" cy="210" r="5" fill="#FFA500" />
+        <text x="210" y="215" font-size="14" font-weight="bold">Pin 9</text>
+
+        <circle cx="190" cy="245" r="5" fill="#FF0000" />
+        <text x="210" y="250" font-size="14" font-weight="bold">5V</text>
+
+        <circle cx="190" cy="275" r="5" fill="#000" />
+        <text x="210" y="280" font-size="14" font-weight="bold">GND</text>
+
+        <!-- Servo Motor -->
+        <rect x="400" y="180" width="120" height="80" fill="#ddd" stroke="#333" stroke-width="3" rx="10" />
+        <text x="460" y="225" fill="#333" font-size="18" text-anchor="middle" font-weight="bold">SERVO</text>
+        <text x="460" y="245" fill="#333" font-size="14" text-anchor="middle">SG90</text>
+
+        <!-- Servo wires coming out -->
+        <line x1="400" y1="200" x2="350" y2="200" stroke="#8B4513" stroke-width="4" />
+        <line x1="400" y1="220" x2="350" y2="220" stroke="#FF0000" stroke-width="4" />
+        <line x1="400" y1="240" x2="350" y2="240" stroke="#FFA500" stroke-width="4" />
+
+        <!-- Wire connections -->
+        <!-- Signal wire (Orange) -->
+        <line x1="190" y1="210" x2="350" y2="210" stroke="#FFA500" stroke-width="3" />
+        <line x1="350" y1="210" x2="350" y2="240" stroke="#FFA500" stroke-width="3" />
+
+        <!-- Power wire (Red) -->
+        <line x1="190" y1="245" x2="320" y2="245" stroke="#FF0000" stroke-width="3" />
+        <line x1="320" y1="245" x2="320" y2="220" stroke="#FF0000" stroke-width="3" />
+        <line x1="320" y1="220" x2="350" y2="220" stroke="#FF0000" stroke-width="3" />
+
+        <!-- Ground wire (Brown) -->
+        <line x1="190" y1="275" x2="300" y2="275" stroke="#8B4513" stroke-width="3" />
+        <line x1="300" y1="275" x2="300" y2="200" stroke="#8B4513" stroke-width="3" />
+        <line x1="300" y1="200" x2="350" y2="200" stroke="#8B4513" stroke-width="3" />
+
+        <!-- Labels -->
+        <text x="280" y="200" font-size="12" fill="#FFA500" font-weight="bold">Signal</text>
+        <text x="280" y="230" font-size="12" fill="#FF0000" font-weight="bold">5V Power</text>
+        <text x="280" y="290" font-size="12" fill="#8B4513" font-weight="bold">Ground</text>
+
+        <!-- Servo horn -->
+        <circle cx="460" cy="160" r="25" fill="#FFD700" stroke="#333" stroke-width="2" />
+        <line x1="460" y1="160" x2="480" y2="145" stroke="#333" stroke-width="4" />
+        <text x="460" y="130" font-size="14" text-anchor="middle" font-weight="bold">Horn</text>
+    </svg>
+</div>
+
+<h2>💻 Arduino Code: Basic Servo Control</h2>
+<div class="concept-box">
+    <h3>Using the Servo Library</h3>
+    <p>Arduino has a built-in library to make controlling servos super easy!</p>
+</div>
+
+<div class="code-box">
+    <pre><code>// Include the Servo library
+#include &lt;Servo.h&gt;
+
+// Create a servo object
+Servo myServo;
+
+void setup() {
+  // Attach the servo to pin 9
+  myServo.attach(9);
+  
+  // Move to starting position (90 degrees = center)
+  myServo.write(90);
+}
+
+void loop() {
+  // Move to 0 degrees (far left)
+  myServo.write(0);
+  delay(1000);  // Wait 1 second
+  
+  // Move to 90 degrees (center)
+  myServo.write(90);
+  delay(1000);
+  
+  // Move to 180 degrees (far right)
+  myServo.write(180);
+  delay(1000);
+  
+  // Back to center
+  myServo.write(90);
+  delay(1000);
+}</code></pre>
+</div>
+
+<div class="success-box">
+    <h4>Key Servo Commands:</h4>
+    <table>
+        <tr>
+            <th>Command</th>
+            <th>What it Does</th>
+        </tr>
+        <tr>
+            <td><code>#include &lt;Servo.h&gt;</code></td>
+            <td>Loads the Servo library (put at the very top)</td>
+        </tr>
+        <tr>
+            <td><code>Servo myServo;</code></td>
+            <td>Creates a servo object to control</td>
+        </tr>
+        <tr>
+            <td><code>myServo.attach(9);</code></td>
+            <td>Tells Arduino the servo is on pin 9</td>
+        </tr>
+        <tr>
+            <td><code>myServo.write(90);</code></td>
+            <td>Moves servo to 90 degrees</td>
+        </tr>
+        <tr>
+            <td><code>myServo.read();</code></td>
+            <td>Returns the current angle of the servo</td>
+        </tr>
+    </table>
+</div>
+
+<h2>🎮 Advanced: Smooth Servo Sweep</h2>
+<div class="concept-box">
+    <p><strong>Make the servo move smoothly instead of jumping to positions!</strong></p>
+</div>
+
+<div class="code-box">
+    <pre><code>#include &lt;Servo.h&gt;
+
+Servo myServo;
+
+void setup() {
+  myServo.attach(9);
+}
+
+void loop() {
+  // Sweep from 0 to 180 degrees smoothly
+  for (int angle = 0; angle <= 180; angle++) {
+    myServo.write(angle);
+    delay(15);  // Small delay for smooth movement
+  }
+  
+  // Sweep back from 180 to 0 degrees
+  for (int angle = 180; angle >= 0; angle--) {
+    myServo.write(angle);
+    delay(15);
+  }
+}</code></pre>
+</div>
+
+<h2>🎛️ Example: Potentiometer-Controlled Servo</h2>
+<div class="concept-box">
+    <p><strong>Use a potentiometer to control the servo position!</strong></p>
+    <p>Turn the knob → Servo moves to match!</p>
+</div>
+
+<div class="code-box">
+    <pre><code>#include &lt;Servo.h&gt;
+
+Servo myServo;
+const int potPin = A0;  // Potentiometer on analog pin A0
+
+void setup() {
+  myServo.attach(9);
+  Serial.begin(9600);
+}
+
+void loop() {
+  // Read potentiometer value (0-1023)
+  int potValue = analogRead(potPin);
+  
+  // Convert to servo angle (0-180)
+  int angle = map(potValue, 0, 1023, 0, 180);
+  
+  // Move servo to that angle
+  myServo.write(angle);
+  
+  // Print to Serial Monitor
+  Serial.print("Pot: ");
+  Serial.print(potValue);
+  Serial.print(" → Angle: ");
+  Serial.println(angle);
+  
+  delay(15);  // Small delay for smooth operation
+}</code></pre>
+</div>
+
+<h2>🔧 Common Servo Specifications (SG90)</h2>
+<table>
+    <tr>
+        <th>Specification</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>Operating Voltage</td>
+        <td>4.8V - 6V</td>
+    </tr>
+    <tr>
+        <td>Operating Current</td>
+        <td>~100mA (no load)<br>~250mA (under load)</td>
+    </tr>
+    <tr>
+        <td>Rotation Range</td>
+        <td>0° to 180°</td>
+    </tr>
+    <tr>
+        <td>Speed</td>
+        <td>0.1 sec/60° @ 4.8V</td>
+    </tr>
+    <tr>
+        <td>Torque</td>
+        <td>1.8 kg⋅cm @ 4.8V</td>
+    </tr>
+    <tr>
+        <td>Weight</td>
+        <td>~9 grams</td>
+    </tr>
+</table>
+
+<h2>🎯 Practice Challenges</h2>
+<div class="practice-box">
+    <h3>Challenge 1: Traffic Barrier</h3>
+    <p>Create a barrier gate that:</p>
+    <ul>
+        <li>Starts at 0° (barrier down)</li>
+        <li>Press button → moves to 90° (barrier up)</li>
+        <li>Press again → moves back to 0° (barrier down)</li>
+    </ul>
+</div>
+
+<div class="practice-box">
+    <h3>Challenge 2: Servo Indicator</h3>
+    <p>Use a servo as a meter/gauge:</p>
+    <ul>
+        <li>Read a sensor (like temperature or light)</li>
+        <li>Map the value to 0-180 degrees</li>
+        <li>Servo points to show the reading!</li>
+    </ul>
+</div>
+
+<div class="practice-box">
+    <h3>Challenge 3: Multi-Servo Robot Arm</h3>
+    <p>Control 2-3 servos together:</p>
+    <ul>
+        <li>Each servo on a different pin (9, 10, 11)</li>
+        <li>Use potentiometers to control each joint</li>
+        <li>Create a simple robot arm that can pick and place!</li>
+    </ul>
+</div>
+
+<div class="practice-box">
+    <h3>Challenge 4: Servo Sequencer</h3>
+    <p>Create a sequence of movements:</p>
+    <ul>
+        <li>Wave pattern: 0° → 45° → 90° → 135° → 180° → back</li>
+        <li>Use different speeds for different movements</li>
+        <li>Add button to start/stop the sequence</li>
+    </ul>
+</div>
+
+<div
+    style="text-align: center; margin-top: 30px; padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+    <h3>🎉 Great Job!</h3>
+    <p>You now know how to control servo motors with precision!</p>
+    <a href="{% url 'modules:topic03_dc' %}"
+        style="color: #FFD700; font-size: 20px; font-weight: bold; text-decoration: underline;">Next: Learn About DC
+        Motors & Drivers →</a>
+</div>
+{% endblock %}

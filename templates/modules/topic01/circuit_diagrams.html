@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Reading Circuit Diagrams{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/module_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+<nav>
+    <a href="{% url 'modules:index' %}">🏠 Home</a> |
+    <a href="{% url 'modules:topic01_resistor' %}">Resistor Colors</a> |
+    <a href="{% url 'modules:topic01_tolerance' %}">Tolerance</a> |
+    <a href="{% url 'modules:topic01_voltage' %}">V/I/R</a> |
+    <a href="{% url 'modules:topic01_components' %}">Components</a> |
+    <a href="{% url 'modules:topic01_diagrams' %}">Diagrams</a>
+</nav>
+
+<h1>🗺️ Reading Circuit Diagrams</h1>
+<p style="text-align: center; font-size: 20px;"><strong>It's like reading a map for electricity!</strong></p>
+
+<h2>1. Common Symbols</h2>
+<ul class="symbol-list">
+    <li class="symbol-item">
+        <div class="symbol-draw">〰️</div>
+        <div>
+            <strong>Resistor</strong><br>
+            Squiggly line (US) or Rectangle (EU).
+        </div>
+    </li>
+    <li class="symbol-item">
+        <div class="symbol-draw">+| | -</div>
+        <div>
+            <strong>Battery</strong><br>
+            Two parallel lines. The longer one is Positive (+).
+        </div>
+    </li>
+    <li class="symbol-item">
+        <div class="symbol-draw">▶|</div>
+        <div>
+            <strong>LED</strong><br>
+            Triangle with a line and arrows pointing away.
+        </div>
+    </li>
+    <li class="symbol-item">
+        <div class="symbol-draw">_/ _</div>
+        <div>
+            <strong>Switch</strong><br>
+            A break in the line that can be closed.
+        </div>
+    </li>
+</ul>
+
+<h2>2. A Simple Circuit</h2>
+<p style="text-align: center;">Here is a simple circuit with a Battery, Resistor, and LED.</p>
+
+<div class="schematic-box">
+    <!-- Top wire -->
+    <div class="circuit-line" style="top: 20px; left: 20px; width: 260px; height: 4px;"></div>
+    <!-- Bottom wire -->
+    <div class="circuit-line" style="bottom: 20px; left: 20px; width: 260px; height: 4px;"></div>
+    <!-- Left wire -->
+    <div class="circuit-line" style="top: 20px; left: 20px; width: 4px; height: 160px;"></div>
+    <!-- Right wire -->
+    <div class="circuit-line" style="top: 20px; right: 20px; width: 4px; height: 160px;"></div>
+
+    <!-- Battery Symbol (Left) -->
+    <div
+        style="position: absolute; top: 80px; left: 0px; width: 44px; height: 40px; background: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+        🔋
+    </div>
+
+    <!-- Resistor Symbol (Top) -->
+    <div
+        style="position: absolute; top: 0px; left: 120px; width: 60px; height: 44px; background: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+        〰️
+    </div>
+
+    <!-- LED Symbol (Right) -->
+    <div
+        style="position: absolute; top: 80px; right: 0px; width: 44px; height: 40px; background: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+        💡
+    </div>
+</div>
+
+<div style="background: #d4edda; padding: 20px; border-radius: 10px; border: 2px solid #28a745;">
+    <h3>How to read it:</h3>
+    <ol>
+        <li>Start at the <strong>Battery (+)</strong>.</li>
+        <li>Follow the line (wire).</li>
+        <li>Go through the <strong>Resistor</strong> (limiting current).</li>
+        <li>Go through the <strong>LED</strong> (lighting it up).</li>
+        <li>Return to the <strong>Battery (-)</strong>.</li>
+    </ol>
+</div>
+{% endblock %}

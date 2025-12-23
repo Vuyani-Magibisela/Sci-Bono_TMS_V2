@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Train the Trainer - Course Modules{% endblock %}
+
+{% block content %}
+<h1>🚀 Train the Trainer</h1>
+<div class="subtitle">Interactive Learning Modules</div>
+
+<div class="grid">
+    <!-- Module 1 -->
+    <a href="{% url 'modules:topic01_overview' %}" class="card">
+        <div class="card-icon">⚡</div>
+        <div class="card-title">Electronics Fundamentals & Arduino</div>
+        <div class="card-desc">Voltage, Current, Resistance, Components, and Circuit Diagrams.</div>
+    </a>
+
+    <!-- Module 2 -->
+    <a href="{% url 'modules:topic02_overview' %}" class="card">
+        <div class="card-icon">🎛️</div>
+        <div class="card-title">Digital Input & Analog Concepts</div>
+        <div class="card-desc">Sensors, signals, and reading data.</div>
+    </a>
+
+    <!-- Module 3 -->
+    <a href="{% url 'modules:topic03_overview' %}" class="card">
+        <div class="card-icon">🤖</div>
+        <div class="card-title">Motors, Sensors & Automation</div>
+        <div class="card-desc">Control servos, DC motors, and ultrasonic sensors. Build a parking lot sensor!</div>
+    </a>
+
+    <!-- Module 4 -->
+    <div class="card locked" title="Coming Soon">
+        <div class="card-icon">🏗️</div>
+        <div class="card-title">Project Building</div>
+        <div class="card-desc">Putting it all together into a final project.</div>
+    </div>
+
+    <!-- Module 5 -->
+    <div class="card locked" title="Coming Soon">
+        <div class="card-icon">🎓</div>
+        <div class="card-title">Teaching Methods & Assessment</div>
+        <div class="card-desc">How to teach these concepts effectively.</div>
+    </div>
+</div>
+{% endblock %}

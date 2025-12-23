@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Analog Input - Sensors{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/module02_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+{% include 'modules/topic02/nav_snippet.html' %}
+
+<h1>📡 Lesson 2: Analog Input - Sensors</h1>
+<p style="text-align: center; font-size: 20px;"><strong>Learn to read variable values from the real world!</strong></p>
+
+<h2>🤔 Digital vs Analog - What's the Difference?</h2>
+<div class="comparison-grid">
+    <div class="comparison-card">
+        <h3 style="color: #dc3545;">📍 DIGITAL</h3>
+        <p><strong>Only 2 Values</strong></p>
+        <div style="margin: 20px 0;">
+            <div style="background: #28a745; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                HIGH (1)
+            </div>
+            <div style="background: #dc3545; color: white; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                LOW (0)
+            </div>
+        </div>
+        <p><strong>Examples:</strong></p>
+        <ul style="text-align: left; font-size: 16px;">
+            <li>Light switch (On/Off)</li>
+            <li>Button (Pressed/Not Pressed)</li>
+            <li>Door (Open/Closed)</li>
+        </ul>
+    </div>
+
+    <div class="comparison-card">
+        <h3 style="color: #0066cc;">📊 ANALOG</h3>
+        <p><strong>1024 Different Values</strong></p>
+        <div style="margin: 20px 0;">
+            <div
+                style="background: linear-gradient(to right, #000, #fff); padding: 15px; border-radius: 10px; margin: 10px 0; color: #667eea; font-weight: bold; text-align: center;">
+                0 → 1023
+            </div>
+        </div>
+        <p><strong>Examples:</strong></p>
+        <ul style="text-align: left; font-size: 16px;">
+            <li>Dimmer switch (Any brightness)</li>
+            <li>Volume knob (Any loudness)</li>
+            <li>Temperature (Any degree)</li>
+        </ul>
+    </div>
+</div>
+
+<h2>🎛️ Understanding the 0-1023 Range</h2>
+<div class="concept-box">
+    <p><strong>Arduino's analog pins can read voltages from 0V to 5V.</strong></p>
+    <p>These voltages are converted into numbers from <strong>0 to 1023</strong>.</p>
+</div>
+
+<div class="range-visual">
+    <div class="range-marker" style="left: 0%;">0<br><small>0V</small></div>
+    <div class="range-marker" style="left: 25%;">256<br><small>1.25V</small></div>
+    <div class="range-marker" style="left: 50%;">512<br><small>2.5V</small></div>
+    <div class="range-marker" style="left: 75%;">768<br><small>3.75V</small></div>
+    <div class="range-marker" style="left: 100%;">1023<br><small>5V</small></div>
+</div>
+
+<div class="success-box">
+    <h4>💡 Key Point:</h4>
+    <p style="font-size: 18px;">Arduino has <strong>10-bit resolution</strong>, which means it can detect 2^10 = 1024
+        different values (0-1023)!</p>
+</div>
+
+<h2>🎚️ Component 1: Potentiometer (Variable Resistor)</h2>
+<div class="concept-box">
+    <p><strong>What is a Potentiometer?</strong></p>
+    <p>A potentiometer (or "pot") is like a volume knob - it's a resistor that you can adjust by turning a dial!</p>
+    <ul style="font-size: 18px;">
+        <li>Has 3 pins: Left, Middle (wiper), Right</li>
+        <li>Turn the knob → change the voltage on the middle pin</li>
+        <li>Perfect for adjusting brightness, speed, or any variable value</li>
+    </ul>
+</div>
+
+<!-- Potentiometer Diagram omitted for brevity, but could re-add or simplify -->
+<div class="circuit-diagram">
+    <h3 style="color: #667eea;">Circuit Diagram: Potentiometer</h3>
+    <div style="border: 2px dashed #999; padding: 20px; display: inline-block;">
+        <p><strong>Wiring:</strong><br>Left Pin → 5V<br>Middle Pin → A0<br>Right Pin → GND</p>
+    </div>
+</div>
+
+
+<h2>💻 Code: Reading a Potentiometer</h2>
+<div class="code-box">
+    <pre><code>// Define analog pin
+const int potPin = A0;  // Potentiometer connected to A0
+
+void setup() {
+  Serial.begin(9600);  // Start serial communication
+}
+
+void loop() {
+  // Read the potentiometer value (0-1023)
+  int potValue = analogRead(potPin);
+  
+  // Display on Serial Monitor
+  Serial.print("Potentiometer Value: ");
+  Serial.println(potValue);
+  
+  delay(100);  // Small delay for readability
+}</code></pre>
+</div>
+
+<h2>💡 Component 2: Light Dependent Resistor (LDR)</h2>
+<div class="concept-box">
+    <p><strong>What is an LDR?</strong></p>
+    <p>A Light Dependent Resistor changes its resistance based on how much light hits it!</p>
+    <ul style="font-size: 18px;">
+        <li><strong>Bright light</strong> → Low resistance → HIGH voltage → HIGH reading</li>
+        <li><strong>Darkness</strong> → High resistance → LOW voltage → LOW reading</li>
+    </ul>
+</div>
+
+<h2>🔧 Advanced: Mapping Values</h2>
+<div class="concept-box">
+    <p><strong>Problem:</strong> Sometimes you need to convert the 0-1023 range to something else (e.g., 0-255 for
+        LEDs).</p>
+    <p><strong>Solution:</strong> Use the <code style="background: #f4f4f4; padding: 2px 5px;">map()</code> function!
+    </p>
+</div>
+
+<div class="code-box">
+    <pre><code>// Example: Convert potentiometer (0-1023) to LED brightness (0-255)
+int potValue = analogRead(A0);           // Read 0-1023
+int brightness = map(potValue, 0, 1023, 0, 255);  // Convert to 0-255
+analogWrite(ledPin, brightness);</code></pre>
+</div>
+
+<h2>🎯 Practice Challenges</h2>
+<div class="practice-box">
+    <h3>Challenge 1: Automatic Night Light</h3>
+    <p>Make an LED turn ON automatically when it's dark!</p>
+    <ul>
+        <li>Connect LDR to A0</li>
+        <li>Connect LED to pin 13</li>
+        <li>If light level < 300, turn LED ON</li>
+    </ul>
+</div>
+
+<div
+    style="text-align: center; margin-top: 30px; padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+    <h3>🎉 Excellent Work!</h3>
+    <p>You now understand analog inputs and can read sensor values!</p>
+    <a href="{% url 'modules:topic02_pwm' %}"
+        style="color: #FFD700; font-size: 20px; font-weight: bold; text-decoration: underline;">Next: Learn About PWM
+        (Analog Output) →</a>
+</div>
+{% endblock %}

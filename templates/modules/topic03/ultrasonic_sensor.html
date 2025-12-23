@@ -1,0 +1,410 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ultrasonic Sensor{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/module03_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+{% include 'modules/topic03/nav_snippet.html' %}
+
+<h1>📡 Lesson 3: Ultrasonic Sensor</h1>
+<p style="text-align: center; font-size: 20px;"><strong>Measure distances like a bat using sound waves!</strong></p>
+
+<h2>🤔 What is an Ultrasonic Sensor?</h2>
+<div class="concept-box">
+    <p><strong>An ultrasonic sensor measures distance using sound waves - just like bats and dolphins!</strong></p>
+    <ul style="font-size: 18px;">
+        <li>Sends out high-frequency sound waves (too high for humans to hear)</li>
+        <li>Measures how long it takes for the echo to return</li>
+        <li>Calculates distance based on the time delay</li>
+        <li>Works from about <strong>2cm to 400cm</strong> (0.8 inches to 13 feet)</li>
+    </ul>
+    <p style="margin-top: 20px;"><strong>Perfect for:</strong></p>
+    <p>🚗 Parking sensors in cars<br>
+        🤖 Robot obstacle avoidance<br>
+        📏 Automatic distance measurement<br>
+        🚰 Water level detection</p>
+</div>
+
+<h2>🦇 How Does it Work? (Like Echolocation!)</h2>
+<div class="concept-box">
+    <p style="font-size: 20px;"><strong>The 4-Step Process:</strong></p>
+</div>
+
+<div class="step-visual">
+    <div class="step-card">
+        <div class="step-number">1</div>
+        <h3 style="color: #667eea;">SEND</h3>
+        <p>Sensor sends out ultrasonic pulse</p>
+        <p style="font-size: 36px;">📢</p>
+    </div>
+    <div class="step-card">
+        <div class="step-number">2</div>
+        <h3 style="color: #667eea;">TRAVEL</h3>
+        <p>Sound waves travel to object</p>
+        <p style="font-size: 36px;">〰️〰️〰️</p>
+    </div>
+    <div class="step-card">
+        <div class="step-number">3</div>
+        <h3 style="color: #667eea;">BOUNCE</h3>
+        <p>Waves bounce off object</p>
+        <p style="font-size: 36px;">🔄</p>
+    </div>
+    <div class="step-card">
+        <div class="step-number">4</div>
+        <h3 style="color: #667eea;">RETURN</h3>
+        <p>Echo returns to sensor</p>
+        <p style="font-size: 36px;">👂</p>
+    </div>
+</div>
+
+<div class="circuit-diagram">
+    <h3 style="color: #667eea;">How Ultrasonic Distance Works</h3>
+    <svg width="700" height="300" style="max-width: 100%;">
+        <!-- Sensor -->
+        <rect x="50" y="100" width="100" height="80" fill="#667eea" stroke="#333" stroke-width="3" rx="5" />
+        <circle cx="80" cy="140" r="15" fill="#FFD700" stroke="#333" stroke-width="2" />
+        <circle cx="120" cy="140" r="15" fill="#FFD700" stroke="#333" stroke-width="2" />
+        <text x="100" y="200" font-size="14" text-anchor="middle" font-weight="bold">HC-SR04</text>
+
+        <!-- Object -->
+        <rect x="550" y="80" width="80" height="120" fill="#ccc" stroke="#333" stroke-width="3" rx="5" />
+        <text x="590" y="220" font-size="14" text-anchor="middle" font-weight="bold">Object</text>
+
+        <!-- Sound waves going out -->
+        <path d="M 150,120 Q 350,100 550,120" fill="none" stroke="#28a745" stroke-width="3" stroke-dasharray="5,5" />
+        <text x="350" y="90" font-size="14" text-anchor="middle" fill="#28a745" font-weight="bold">Sound Wave →</text>
+
+        <!-- Sound waves coming back -->
+        <path d="M 550,160 Q 350,180 150,160" fill="none" stroke="#0066cc" stroke-width="3" stroke-dasharray="5,5" />
+        <text x="350" y="210" font-size="14" text-anchor="middle" fill="#0066cc" font-weight="bold">← Echo</text>
+
+        <!-- Distance measurement -->
+        <line x1="150" y1="240" x2="550" y2="240" stroke="#dc3545" stroke-width="2" />
+        <line x1="150" y1="235" x2="150" y2="245" stroke="#dc3545" stroke-width="2" />
+        <line x1="550" y1="235" x2="550" y2="245" stroke="#dc3545" stroke-width="2" />
+        <text x="350" y="260" font-size="16" text-anchor="middle" fill="#dc3545" font-weight="bold">Distance (cm)</text>
+    </svg>
+</div>
+
+<h2>📐 The Distance Formula</h2>
+<div class="concept-box">
+    <p style="font-size: 20px;"><strong>Distance = (Time × Speed of Sound) ÷ 2</strong></p>
+    <p style="margin-top: 15px;"><strong>Where:</strong></p>
+    <ul style="font-size: 18px;">
+        <li><strong>Time:</strong> How long the echo took (in microseconds)</li>
+        <li><strong>Speed of Sound:</strong> 343 meters/second = 0.0343 cm/microsecond</li>
+        <li><strong>÷ 2:</strong> Because sound travels TO the object AND back (round trip!)</li>
+    </ul>
+    <p style="margin-top: 20px; background: #fff3cd; padding: 15px; border-radius: 10px;">
+        <strong>Example:</strong><br>
+        If echo takes 1000 microseconds to return:<br>
+        Distance = (1000 × 0.0343) ÷ 2 = <strong>17.15 cm</strong>
+    </p>
+</div>
+
+<h2>🔌 HC-SR04 Pinout</h2>
+<div class="concept-box">
+    <p><strong>The HC-SR04 has 4 pins:</strong></p>
+    <table>
+        <tr>
+            <th>Pin</th>
+            <th>Connection</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td><strong>VCC</strong></td>
+            <td>5V</td>
+            <td>Power supply</td>
+        </tr>
+        <tr>
+            <td><strong>Trig (Trigger)</strong></td>
+            <td>Digital Pin (e.g., Pin 9)</td>
+            <td>Send signal to start measurement</td>
+        </tr>
+        <tr>
+            <td><strong>Echo</strong></td>
+            <td>Digital Pin (e.g., Pin 10)</td>
+            <td>Receives the echo signal</td>
+        </tr>
+        <tr>
+            <td><strong>GND</strong></td>
+            <td>GND</td>
+            <td>Ground</td>
+        </tr>
+    </table>
+</div>
+
+<h2>🔧 Circuit Diagram</h2>
+<div class="circuit-diagram">
+    <h3 style="color: #667eea;">Connecting HC-SR04 to Arduino</h3>
+    <svg width="600" height="400" style="max-width: 100%;">
+        <!-- Arduino -->
+        <rect x="30" y="150" width="160" height="150" fill="#667eea" stroke="#333" stroke-width="3" rx="5" />
+        <text x="110" y="190" fill="white" font-size="20" text-anchor="middle" font-weight="bold">ARDUINO</text>
+
+        <!-- Pins -->
+        <circle cx="190" cy="210" r="5" fill="#FFD700" />
+        <text x="210" y="215" font-size="14" font-weight="bold">Pin 9 (Trig)</text>
+        <circle cx="190" cy="240" r="5" fill="#0066cc" />
+        <text x="210" y="245" font-size="14" font-weight="bold">Pin 10 (Echo)</text>
+        <circle cx="190" cy="270" r="5" fill="#FF0000" />
+        <text x="210" y="275" font-size="14" font-weight="bold">5V</text>
+        <circle cx="110" cy="320" r="5" fill="#000" />
+        <text x="110" y="345" font-size="14" text-anchor="middle" font-weight="bold">GND</text>
+
+        <!-- HC-SR04 -->
+        <rect x="400" y="180" width="140" height="100" fill="#4CAF50" stroke="#333" stroke-width="3" rx="5" />
+        <text x="470" y="215" fill="white" font-size="18" text-anchor="middle" font-weight="bold">HC-SR04</text>
+
+        <!-- HC-SR04 "eyes" -->
+        <circle cx="440" cy="245" r="18" fill="#FFD700" stroke="#333" stroke-width="2" />
+        <circle cx="500" cy="245" r="18" fill="#FFD700" stroke="#333" stroke-width="2" />
+        <text x="440" y="250" font-size="10" text-anchor="middle" font-weight="bold">T</text>
+        <text x="500" y="250" font-size="10" text-anchor="middle" font-weight="bold">R</text>
+
+        <!-- HC-SR04 pins -->
+        <circle cx="420" cy="300" r="4" fill="#FF0000" />
+        <text x="420" y="325" font-size="11" text-anchor="middle">VCC</text>
+        <circle cx="450" cy="300" r="4" fill="#FFD700" />
+        <text x="450" y="325" font-size="11" text-anchor="middle">Trig</text>
+        <circle cx="480" cy="300" r="4" fill="#0066cc" />
+        <text x="480" y="325" font-size="11" text-anchor="middle">Echo</text>
+        <circle cx="510" cy="300" r="4" fill="#000" />
+        <text x="510" y="325" font-size="11" text-anchor="middle">GND</text>
+
+        <!-- Wiring -->
+        <!-- 5V wire -->
+        <line x1="190" y1="270" x2="300" y2="270" stroke="#FF0000" stroke-width="3" />
+        <line x1="300" y1="270" x2="300" y2="310" stroke="#FF0000" stroke-width="3" />
+        <line x1="300" y1="310" x2="420" y2="310" stroke="#FF0000" stroke-width="3" />
+        <line x1="420" y1="310" x2="420" y2="300" stroke="#FF0000" stroke-width="3" />
+
+        <!-- Trig wire -->
+        <line x1="190" y1="210" x2="330" y2="210" stroke="#FFD700" stroke-width="3" />
+        <line x1="330" y1="210" x2="330" y2="315" stroke="#FFD700" stroke-width="3" />
+        <line x1="330" y1="315" x2="450" y2="315" stroke="#FFD700" stroke-width="3" />
+        <line x1="450" y1="315" x2="450" y2="300" stroke="#FFD700" stroke-width="3" />
+
+        <!-- Echo wire -->
+        <line x1="190" y1="240" x2="360" y2="240" stroke="#0066cc" stroke-width="3" />
+        <line x1="360" y1="240" x2="360" y2="320" stroke="#0066cc" stroke-width="3" />
+        <line x1="360" y1="320" x2="480" y2="320" stroke="#0066cc" stroke-width="3" />
+        <line x1="480" y1="320" x2="480" y2="300" stroke="#0066cc" stroke-width="3" />
+
+        <!-- GND wire -->
+        <line x1="110" y1="320" x2="110" y2="350" stroke="#000" stroke-width="3" />
+        <line x1="110" y1="350" x2="510" y2="350" stroke="#000" stroke-width="3" />
+        <line x1="510" y1="350" x2="510" y2="300" stroke="#000" stroke-width="3" />
+    </svg>
+</div>
+
+<h2>💻 Arduino Code: Basic Distance Measurement</h2>
+<div class="code-box">
+    <pre><code>// Define pins
+const int trigPin = 9;
+const int echoPin = 10;
+
+// Variables
+long duration;
+int distance;
+
+void setup() {
+  // Set pin modes
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  
+  // Start serial communication
+  Serial.begin(9600);
+  Serial.println("Ultrasonic Distance Sensor Ready!");
+}
+
+void loop() {
+  // Clear the trigger pin
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  
+  // Send 10 microsecond pulse to trigger
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+  
+  // Read the echo pin (returns time in microseconds)
+  duration = pulseIn(echoPin, HIGH);
+  
+  // Calculate distance in centimeters
+  // Speed of sound: 343 m/s = 0.0343 cm/microsecond
+  // Distance = (Time × Speed) / 2
+  distance = duration * 0.0343 / 2;
+  
+  // Print to Serial Monitor
+  Serial.print("Distance: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+  
+  delay(100);  // Wait 100ms before next measurement
+}</code></pre>
+</div>
+
+<div class="success-box">
+    <h4>How the Code Works:</h4>
+    <ol style="font-size: 16px;">
+        <li><strong>Clear trigger pin:</strong> Set it LOW for 2 microseconds</li>
+        <li><strong>Send pulse:</strong> Set trigger HIGH for 10 microseconds</li>
+        <li><strong>Read echo:</strong> pulseIn() measures how long echo pin stays HIGH</li>
+        <li><strong>Calculate:</strong> Convert time to distance using formula</li>
+        <li><strong>Display:</strong> Print distance to Serial Monitor</li>
+    </ol>
+</div>
+
+<h2>🎯 Advanced: Distance with Decision Making</h2>
+<div class="concept-box">
+    <p><strong>Make Arduino react based on distance!</strong></p>
+</div>
+
+<div class="code-box">
+    <pre><code>const int trigPin = 9;
+const int echoPin = 10;
+const int ledGreen = 2;
+const int ledYellow = 3;
+const int ledRed = 4;
+
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  pinMode(ledGreen, OUTPUT);
+  pinMode(ledYellow, OUTPUT);
+  pinMode(ledRed, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  // Measure distance
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+  
+  long duration = pulseIn(echoPin, HIGH);
+  int distance = duration * 0.0343 / 2;
+  
+  // Make decisions based on distance
+  if (distance > 50) {
+    // FAR AWAY - Green LED
+    digitalWrite(ledGreen, HIGH);
+    digitalWrite(ledYellow, LOW);
+    digitalWrite(ledRed, LOW);
+    Serial.println("Status: SAFE (Green)");
+  } 
+  else if (distance >= 20 && distance <= 50) {
+    // MEDIUM DISTANCE - Yellow LED
+    digitalWrite(ledGreen, LOW);
+    digitalWrite(ledYellow, HIGH);
+    digitalWrite(ledRed, LOW);
+    Serial.println("Status: CAUTION (Yellow)");
+  } 
+  else {
+    // CLOSE - Red LED
+    digitalWrite(ledGreen, LOW);
+    digitalWrite(ledYellow, LOW);
+    digitalWrite(ledRed, HIGH);
+    Serial.println("Status: DANGER (Red)");
+  }
+  
+  Serial.print("Distance: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+  
+  delay(200);
+}</code></pre>
+</div>
+
+<h2>⚠️ Tips for Accurate Measurements</h2>
+<div class="warning-box">
+    <h4>Things to Know:</h4>
+    <ul style="font-size: 16px;">
+        <li><strong>Minimum distance:</strong> About 2cm (sensor might read incorrectly closer than this)</li>
+        <li><strong>Maximum distance:</strong> About 400cm (4 meters)</li>
+        <li><strong>Angle:</strong> Works best when sensor points directly at object (±15° cone)</li>
+        <li><strong>Surface:</strong> Works best with flat, hard surfaces. Soft surfaces (cloth, foam) absorb sound</li>
+        <li><strong>Interference:</strong> Multiple sensors can interfere with each other if too close</li>
+    </ul>
+</div>
+
+<h2>📊 HC-SR04 Specifications</h2>
+<table>
+    <tr>
+        <th>Specification</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>Operating Voltage</td>
+        <td>5V DC</td>
+    </tr>
+    <tr>
+        <td>Operating Current</td>
+        <td>15mA</td>
+    </tr>
+    <tr>
+        <td>Frequency</td>
+        <td>40kHz (ultrasonic)</td>
+    </tr>
+    <tr>
+        <td>Range</td>
+        <td>2cm to 400cm</td>
+    </tr>
+    <tr>
+        <td>Accuracy</td>
+        <td>±3mm</td>
+    </tr>
+    <tr>
+        <td>Measuring Angle</td>
+        <td>±15 degrees</td>
+    </tr>
+    <tr>
+        <td>Trigger Pulse</td>
+        <td>10µs (microseconds)</td>
+    </tr>
+</table>
+
+<h2>🎯 Practice Challenges</h2>
+<div class="practice-box">
+    <h3>Challenge 1: Distance Alarm</h3>
+    <p>Create a system that beeps when something gets too close:</p>
+    <ul>
+        <li>If distance < 20cm, turn buzzer ON</li>
+        <li>Otherwise, buzzer OFF</li>
+    </ul>
+</div>
+
+<div class="practice-box">
+    <h3>Challenge 2: Distance Meter Display</h3>
+    <p>Use LEDs as a bar graph to show distance:</p>
+    <ul>
+        <li>5 LEDs representing different distance ranges</li>
+        <li>More LEDs light up as object gets closer</li>
+    </ul>
+</div>
+
+<div class="practice-box">
+    <h3>Challenge 3: Automatic Door Opener</h3>
+    <p>Use servo and ultrasonic sensor:</p>
+    <ul>
+        <li>If person detected within 30cm, open door (servo moves to 90°)</li>
+        <li>After 3 seconds, close door (servo back to 0°)</li>
+    </ul>
+</div>
+
+<div
+    style="text-align: center; margin-top: 30px; padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+    <h3>🎉 Amazing!</h3>
+    <p>You now know how to measure distances with ultrasonic sensors!</p>
+    <a href="{% url 'modules:topic03_project' %}"
+        style="color: #FFD700; font-size: 20px; font-weight: bold; text-decoration: underline;">Next: Build
+        Your Distance Warning System! →</a>
+</div>
+{% endblock %}

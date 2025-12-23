@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Analog Output - PWM{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/module02_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+{% include 'modules/topic02/nav_snippet.html' %}
+
+<h1>🌟 Lesson 3: Analog Output - PWM</h1>
+<p style="text-align: center; font-size: 20px;"><strong>Learn to control brightness and create smooth effects!</strong>
+</p>
+
+<h2>🤔 The Problem: Arduino Can't Output True Analog</h2>
+<div class="concept-box">
+    <p><strong>Wait... what?</strong></p>
+    <p>Arduino's digital pins can only do two things:</p>
+    <ul style="font-size: 18px;">
+        <li>Output <strong>HIGH (5V)</strong> - LED fully ON</li>
+        <li>Output <strong>LOW (0V)</strong> - LED fully OFF</li>
+    </ul>
+    <p style="margin-top: 20px;"><strong>Question:</strong> How do we make an LED shine at 50% brightness if we can only
+        do full ON or full OFF?</p>
+    <p style="font-size: 24px; color: #667eea; font-weight: bold; margin-top: 20px;">Answer: PWM! (Pulse Width
+        Modulation)</p>
+</div>
+
+<h2>⚡ What is PWM?</h2>
+<div class="concept-box">
+    <p><strong>PWM = Quickly switching between ON and OFF</strong></p>
+    <p>Imagine you have a light switch and you flick it ON and OFF really, really fast...</p>
+    <ul style="font-size: 18px;">
+        <li>If you keep it ON for 75% of the time and OFF for 25% → LED appears 75% bright</li>
+        <li>If you keep it ON for 50% of the time and OFF for 50% → LED appears 50% bright</li>
+        <li>If you keep it ON for 25% of the time and OFF for 75% → LED appears 25% bright</li>
+    </ul>
+    <p style="margin-top: 20px;"><strong>Arduino does this 490 times per second - so fast that your eyes can't see the
+            flickering!</strong></p>
+</div>
+
+<h2>📊 Understanding Duty Cycle</h2>
+<div class="concept-box">
+    <p><strong>Duty Cycle = How long the signal is HIGH (ON)</strong></p>
+    <p style="font-size: 18px;">Measured as a percentage from 0% to 100%</p>
+</div>
+
+<!-- PWM Wave visual omitted but class provided -->
+<div class="pwm-wave" style="text-align:center;">
+    <h4 style="color: #667eea;">Imagine square waves of different widths here!</h4>
+    <p>(Or check the detailed SVG in the original lesson if needed)</p>
+</div>
+
+<h2>💡 Visual Brightness Comparison</h2>
+<div class="brightness-demo">
+    <div class="led-demo">
+        <div class="led-circle" style="background: radial-gradient(circle, #FFD700, #FFA500);"></div>
+        <p><strong>0 (0%)</strong></p>
+        <p>OFF</p>
+    </div>
+    <div class="led-demo">
+        <div class="led-circle" style="background: radial-gradient(circle, #FFD700 50%, #666 50%);"></div>
+        <p><strong>128 (50%)</strong></p>
+        <p>Medium</p>
+    </div>
+    <div class="led-demo">
+        <div class="led-circle" style="background: radial-gradient(circle, #FFD700, #FFD700);"></div>
+        <p><strong>255 (100%)</strong></p>
+        <p>Full ON</p>
+    </div>
+</div>
+
+<h2>🔌 PWM Pins on Arduino</h2>
+<div class="warning-box">
+    <h3 style="margin-top: 0;">⚠️ Important: Not All Pins Support PWM!</h3>
+    <p><strong>Only specific pins can do PWM on Arduino Uno:</strong></p>
+    <p style="font-size: 28px; font-weight: bold; color: #667eea; text-align: center; margin: 20px 0;">Pins: 3, 5, 6, 9,
+        10, 11</p>
+    <p>Look for the <strong>~</strong> symbol next to the pin number on your Arduino board!</p>
+</div>
+
+<h2>💻 Code: Basic LED Brightness Control</h2>
+<div class="code-box">
+    <pre><code>// Define PWM pin
+const int ledPin = 9;  // Must be a PWM pin (3, 5, 6, 9, 10, 11)
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  // Set LED to 50% brightness
+  analogWrite(ledPin, 128);  // Value from 0-255
+}</code></pre>
+</div>
+
+<h2>✨ Creating a Fade Effect</h2>
+<div class="code-box">
+    <pre><code>const int ledPin = 9;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  // Fade IN (0 to 255)
+  for (int brightness = 0; brightness <= 255; brightness++) {
+    analogWrite(ledPin, brightness);
+    delay(10);
+  }
+  
+  // Fade OUT (255 to 0)
+  for (int brightness = 255; brightness >= 0; brightness--) {
+    analogWrite(ledPin, brightness);
+    delay(10);
+  }
+}</code></pre>
+</div>
+
+<h2>🎯 Practice Challenges</h2>
+<div class="practice-box">
+    <h3>Challenge 1: Traffic Light Fade</h3>
+    <p>Create a traffic light that fades between colors.</p>
+</div>
+
+<div
+    style="text-align: center; margin-top: 30px; padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+    <h3>🎉 Awesome!</h3>
+    <p>You've mastered digital input, analog input, AND analog output!</p>
+    <a href="{% url 'modules:topic02_smart_lamp' %}"
+        style="color: #FFD700; font-size: 20px; font-weight: bold; text-decoration: underline;">Next: Build Your Smart
+        Lamp Project! →</a>
+</div>
+{% endblock %}

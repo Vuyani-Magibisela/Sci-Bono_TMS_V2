@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Voltage, Current, and Resistance{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/module_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+<nav>
+    <a href="{% url 'modules:index' %}">🏠 Home</a> |
+    <a href="{% url 'modules:topic01_resistor' %}">Resistor Colors</a> |
+    <a href="{% url 'modules:topic01_tolerance' %}">Tolerance</a> |
+    <a href="{% url 'modules:topic01_voltage' %}">V/I/R</a> |
+    <a href="{% url 'modules:topic01_components' %}">Components</a> |
+    <a href="{% url 'modules:topic01_diagrams' %}">Diagrams</a>
+</nav>
+
+<h1>⚡ Voltage, Current, and Resistance ⚡</h1>
+<p style="text-align: center; font-size: 20px;"><strong>The "Big Three" of Electronics!</strong></p>
+
+<div class="concept-box">
+    <h2>1. Voltage (V)</h2>
+    <span class="icon">🔋</span>
+    <p><strong>What is it?</strong> It's the "push" or pressure that makes electricity move.</p>
+    <p><strong>Measured in:</strong> Volts (V)</p>
+
+    <div class="analogy-box">
+        <h3>🚰 Water Analogy: Water Pressure</h3>
+        <p>Think of a water tank high up on a hill. The higher the tank, the more <strong>pressure</strong>
+            (Voltage) the water has to flow down.</p>
+    </div>
+</div>
+
+<div class="concept-box">
+    <h2>2. Current (I)</h2>
+    <span class="icon">🌊</span>
+    <p><strong>What is it?</strong> It's the actual flow of electrons moving through the wire.</p>
+    <p><strong>Measured in:</strong> Amperes or Amps (A)</p>
+
+    <div class="analogy-box">
+        <h3>🚰 Water Analogy: Water Flow</h3>
+        <p>This is the amount of <strong>water flowing</strong> through the pipe. More water moving = higher
+            Current.</p>
+    </div>
+</div>
+
+<div class="concept-box">
+    <h2>3. Resistance (R)</h2>
+    <span class="icon">✋</span>
+    <p><strong>What is it?</strong> It's what fights against the flow. It slows the current down.</p>
+    <p><strong>Measured in:</strong> Ohms (Ω)</p>
+
+    <div class="analogy-box">
+        <h3>🚰 Water Analogy: Pipe Size</h3>
+        <p>Think of a <strong>narrow pipe</strong> or a clog. It makes it hard for water to get through. That's
+            Resistance!</p>
+    </div>
+</div>
+
+<h2>🤝 Ohm's Law: How they work together</h2>
+<div class="formula-box">
+    V = I × R
+</div>
+<p style="text-align: center; font-size: 18px;">
+    Voltage = Current × Resistance
+</p>
+
+<div style="display: flex; justify-content: space-around; margin-top: 30px;">
+    <div style="text-align: center;">
+        <div style="font-size: 30px;">⬆️ Voltage</div>
+        <p>More Push = More Flow</p>
+    </div>
+    <div style="text-align: center;">
+        <div style="font-size: 30px;">⬆️ Resistance</div>
+        <p>More Clog = Less Flow</p>
+    </div>
+</div>
+{% endblock %}

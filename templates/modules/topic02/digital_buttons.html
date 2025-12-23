@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Digital Input - Buttons{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/module02_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+{% include 'modules/topic02/nav_snippet.html' %}
+
+<h1>🔘 Lesson 1: Digital Input - Buttons</h1>
+<p style="text-align: center; font-size: 20px;"><strong>Learn how to read button presses and control your
+        Arduino!</strong></p>
+
+<h2>🤔 What is Digital Input?</h2>
+<div class="concept-box">
+    <p><strong>Digital means only TWO possible states:</strong></p>
+    <div class="digital-visual">
+        <div class="digital-state high-state">
+            HIGH<br>
+            (5V / ON)<br>
+            = 1
+        </div>
+        <div style="font-size: 48px;">OR</div>
+        <div class="digital-state low-state">
+            LOW<br>
+            (0V / OFF)<br>
+            = 0
+        </div>
+    </div>
+    <p style="margin-top: 20px;"><strong>Real-world examples:</strong></p>
+    <ul style="font-size: 18px;">
+        <li>💡 Light switch - ON or OFF</li>
+        <li>🚪 Door - OPEN or CLOSED</li>
+        <li>🔘 Button - PRESSED or NOT PRESSED</li>
+    </ul>
+</div>
+
+<h2>🔌 How Buttons Work</h2>
+<div class="concept-box">
+    <p><strong>A button is a simple switch that completes a circuit when pressed.</strong></p>
+    <table>
+        <tr>
+            <th>Button State</th>
+            <th>Circuit</th>
+            <th>Arduino Reads</th>
+        </tr>
+        <tr>
+            <td><strong>Not Pressed</strong></td>
+            <td>Open (Disconnected)</td>
+            <td>Depends on circuit design</td>
+        </tr>
+        <tr>
+            <td><strong>Pressed</strong></td>
+            <td>Closed (Connected)</td>
+            <td>Depends on circuit design</td>
+        </tr>
+    </table>
+</div>
+
+<h2>⚡ The Problem: Floating Pins</h2>
+<div class="warning-box">
+    <h3 style="margin-top: 0;">⚠️ Warning: Don't Leave Pins "Floating"!</h3>
+    <p><strong>If you connect a button directly without a resistor, the pin is "floating" when the button is not
+            pressed.</strong></p>
+    <p>A floating pin can randomly read HIGH or LOW because it picks up electrical noise!</p>
+    <p style="font-size: 20px; margin-top: 15px;"><strong>Solution: Use Pull-Up or Pull-Down Resistors!</strong></p>
+</div>
+
+<h2>📌 Pull-Down Resistor (Most Common)</h2>
+<div class="circuit-diagram">
+    <h3 style="color: #667eea;">Circuit Diagram: Button with Pull-Down Resistor</h3>
+    <svg width="500" height="400" style="max-width: 100%;">
+        <!-- Arduino -->
+        <rect x="20" y="150" width="120" height="100" fill="#667eea" stroke="#333" stroke-width="2" rx="5" />
+        <text x="80" y="205" fill="white" font-size="18" text-anchor="middle" font-weight="bold">ARDUINO</text>
+        <circle cx="140" cy="180" r="5" fill="#FFD700" />
+        <text x="160" y="185" font-size="14" font-weight="bold">Pin 2</text>
+        <circle cx="140" cy="220" r="5" fill="black" />
+        <text x="160" y="225" font-size="14" font-weight="bold">GND</text>
+
+        <!-- Button -->
+        <circle cx="300" cy="180" r="25" fill="#ccc" stroke="#333" stroke-width="3" />
+        <text x="300" y="190" fill="black" font-size="16" text-anchor="middle" font-weight="bold">BUTTON</text>
+
+        <!-- Resistor -->
+        <rect x="280" y="260" width="40" height="15" fill="#F4A460" stroke="#333" stroke-width="2" />
+        <text x="250" y="275" font-size="14" font-weight="bold">10KΩ</text>
+
+        <!-- 5V Source -->
+        <rect x="420" y="150" width="60" height="40" fill="#FF0000" stroke="#333" stroke-width="2" rx="5" />
+        <text x="450" y="175" fill="white" font-size="16" text-anchor="middle" font-weight="bold">5V</text>
+
+        <!-- Wires -->
+        <!-- Pin 2 to Button -->
+        <line x1="140" y1="180" x2="275" y2="180" stroke="#FFD700" stroke-width="3" />
+        <!-- Button to 5V -->
+        <line x1="325" y1="180" x2="420" y2="180" stroke="#FF0000" stroke-width="3" />
+        <!-- Button to Resistor -->
+        <line x1="300" y1="205" x2="300" y2="260" stroke="#333" stroke-width="3" />
+        <!-- Resistor to GND -->
+        <line x1="300" y1="275" x2="300" y2="320" stroke="#333" stroke-width="3" />
+        <line x1="300" y1="320" x2="140" y2="320" stroke="#333" stroke-width="3" />
+        <line x1="140" y1="320" x2="140" y2="220" stroke="#333" stroke-width="3" />
+
+        <!-- Labels -->
+        <text x="200" y="170" font-size="12" fill="#667eea" font-weight="bold">Signal Wire</text>
+        <text x="350" y="170" font-size="12" fill="#FF0000" font-weight="bold">5V Wire</text>
+        <text x="200" y="310" font-size="12" fill="black" font-weight="bold">GND Wire</text>
+    </svg>
+    <div class="success-box" style="text-align: left;">
+        <h4>How Pull-Down Works:</h4>
+        <ul style="font-size: 16px;">
+            <li><strong>Button NOT pressed:</strong> Pin reads LOW (0V) - resistor pulls it to ground</li>
+            <li><strong>Button PRESSED:</strong> Pin reads HIGH (5V) - direct connection to 5V</li>
+        </ul>
+    </div>
+</div>
+
+<h2>⚖️ Pull-Down vs Pull-Up: Quick Comparison</h2>
+<div class="comparison-grid">
+    <div class="comparison-card">
+        <h3 style="color: #28a745;">Pull-Down Resistor</h3>
+        <p><strong>Button NOT pressed:</strong><br>Reads LOW (0)</p>
+        <p><strong>Button PRESSED:</strong><br>Reads HIGH (1)</p>
+        <p style="margin-top: 15px;">✅ More intuitive<br>(Pressed = HIGH)</p>
+    </div>
+    <div class="comparison-card">
+        <h3 style="color: #0066cc;">Pull-Up Resistor</h3>
+        <p><strong>Button NOT pressed:</strong><br>Reads HIGH (1)</p>
+        <p><strong>Button PRESSED:</strong><br>Reads LOW (0)</p>
+        <p style="margin-top: 15px;">✅ Can use internal resistor<br>(INPUT_PULLUP)</p>
+    </div>
+</div>
+
+<h2>💻 Arduino Code: Reading a Button</h2>
+<div class="concept-box">
+    <h3>Example 1: Button with Pull-Down Resistor</h3>
+</div>
+<div class="code-box">
+    <pre><code>// Define pins
+const int buttonPin = 2;  // Button connected to pin 2
+const int ledPin = 13;    // LED connected to pin 13
+
+void setup() {
+  pinMode(buttonPin, INPUT);   // Set button pin as input
+  pinMode(ledPin, OUTPUT);     // Set LED pin as output
+}
+
+void loop() {
+  // Read the button state
+  int buttonState = digitalRead(buttonPin);
+  
+  // If button is pressed (HIGH with pull-down)
+  if (buttonState == HIGH) {
+    digitalWrite(ledPin, HIGH);  // Turn LED ON
+  } else {
+    digitalWrite(ledPin, LOW);   // Turn LED OFF
+  }
+}</code></pre>
+</div>
+
+<h2>🎮 Advanced: Toggle LED On/Off with Button</h2>
+<div class="concept-box">
+    <p><strong>Challenge:</strong> Make the LED toggle (switch between ON and OFF) each time you press the button!</p>
+</div>
+<div class="code-box">
+    <pre><code>const int buttonPin = 2;
+const int ledPin = 13;
+
+int ledState = LOW;          // Current LED state
+int lastButtonState = LOW;   // Previous button state
+int buttonState;             // Current button reading
+
+void setup() {
+  pinMode(buttonPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+  digitalWrite(ledPin, ledState);  // Set initial LED state
+}
+
+void loop() {
+  // Read the current button state
+  buttonState = digitalRead(buttonPin);
+  
+  // Check if button state changed from LOW to HIGH
+  if (buttonState == HIGH && lastButtonState == LOW) {
+    // Toggle the LED
+    ledState = !ledState;  // Flip between HIGH and LOW
+    digitalWrite(ledPin, ledState);
+    delay(50);  // Small delay to debounce
+  }
+  
+  // Save the current state as the last state
+  lastButtonState = buttonState;
+}</code></pre>
+</div>
+
+<h2>🎯 Practice Challenges</h2>
+<div class="practice-box">
+    <h3>Challenge 1: Two Buttons, Two LEDs</h3>
+    <p>Connect two buttons and two LEDs. Make each button control its own LED.</p>
+    <ul>
+        <li>Button 1 (Pin 2) controls LED 1 (Pin 12)</li>
+        <li>Button 2 (Pin 3) controls LED 2 (Pin 13)</li>
+    </ul>
+</div>
+
+<div class="practice-box">
+    <h3>Challenge 2: Button Counter</h3>
+    <p>Count how many times a button is pressed and display it on the Serial Monitor.</p>
+    <p><em>Hint: Use a variable to keep track of the count!</em></p>
+</div>
+
+<div
+    style="text-align: center; margin-top: 30px; padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+    <h3>🎉 Great Job!</h3>
+    <p>You now understand digital inputs and how to read buttons!</p>
+    <a href="{% url 'modules:topic02_sensors' %}"
+        style="color: #FFD700; font-size: 20px; font-weight: bold; text-decoration: underline;">Next: Learn About Analog
+        Inputs →</a>
+</div>
+{% endblock %}

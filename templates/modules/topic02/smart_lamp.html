@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Smart Lamp Project{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/module02_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+{% include 'modules/topic02/nav_snippet.html' %}
+
+<div class="project-header">
+    <h1 style="color: white; margin: 0;">💡 Final Project: Smart Lamp</h1>
+    <p style="font-size: 24px; margin: 10px 0;">Combine Everything You've Learned!</p>
+</div>
+
+<h2>🎯 Project Overview</h2>
+<div class="concept-box">
+    <p><strong>Build a lamp that's smart enough to:</strong></p>
+    <ul style="font-size: 18px;">
+        <li>✅ Turn ON/OFF with a button press (Manual Mode)</li>
+        <li>✅ Adjust brightness with a potentiometer dial</li>
+        <li>✅ Automatically turn ON when it's dark (Auto Mode)</li>
+    </ul>
+    <p style="margin-top: 20px; font-size: 20px;"><strong>This project combines all 3 lessons:</strong></p>
+    <p>🔘 Digital Input (Button) + 📡 Analog Input (Sensors) + 🌟 Analog Output (PWM)</p>
+</div>
+
+<h2>📦 Parts You'll Need</h2>
+<div class="parts-list">
+    <h3>Components:</h3>
+    <ul>
+        <li>1x Arduino Uno</li>
+        <li>1x LED (any color) & 1x 220Ω Resistor</li>
+        <li>1x Push Button & 1x 10KΩ Resistor</li>
+        <li>1x Potentiometer (10KΩ)</li>
+        <li>1x Light Dependent Resistor (LDR) & 1x 10KΩ Resistor</li>
+    </ul>
+</div>
+
+<h2>🔌 Complete Circuit Diagram</h2>
+<div class="circuit-diagram">
+    <h3 style="color: #667eea;">Smart Lamp Wiring</h3>
+    <p>Refer to previous lessons for individual component wiring, or combine them!</p>
+    <p><strong>Pinout:</strong> Button=Pin 2, LED=Pin 9, Pot=A0, LDR=A1</p>
+</div>
+
+<h2>💻 Complete Arduino Code</h2>
+<div class="code-box">
+    <pre><code>// ===== SMART LAMP PROJECT =====
+// Combines: Button Input + Potentiometer + Light Sensor + PWM
+
+const int buttonPin = 2;
+const int ledPin = 9;
+const int potPin = A0;
+const int ldrPin = A1;
+
+bool autoMode = false;
+bool lastButtonState = LOW;
+
+void setup() {
+  pinMode(buttonPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int currentButtonState = digitalRead(buttonPin);
+  
+  // Toggle Mode
+  if (currentButtonState == HIGH && lastButtonState == LOW) {
+    autoMode = !autoMode;
+    delay(50); // Debounce
+  }
+  lastButtonState = currentButtonState;
+  
+  if (!autoMode) {
+    // MANUAL MODE
+    int potValue = analogRead(potPin);
+    int brightness = map(potValue, 0, 1023, 0, 255);
+    analogWrite(ledPin, brightness);
+  } else {
+    // AUTO MODE
+    int lightLevel = analogRead(ldrPin);
+    if (lightLevel < 400) {
+      analogWrite(ledPin, 255); // ON
+    } else {
+      analogWrite(ledPin, 0);   // OFF
+    }
+  }
+  delay(100);
+}</code></pre>
+</div>
+
+<div
+    style="text-align: center; margin-top: 30px; padding: 25px; background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; border-radius: 15px;">
+    <h2 style="margin: 0;">🎉 Congratulations!</h2>
+    <h3 style="margin: 10px 0;">You've completed the Smart Lamp Project!</h3>
+    <p style="font-size: 22px; margin-top: 20px; font-weight: bold;">Ready for the next module?</p>
+    <a href="{% url 'modules:index' %}"
+        style="color: #FFD700; font-size: 20px; font-weight: bold; text-decoration: underline;">Return to Main Menu
+        →</a>
+</div>
+{% endblock %}

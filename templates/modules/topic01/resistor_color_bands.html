@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Resistor Color Bands - Visual Guide{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/module_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+<nav>
+    <a href="{% url 'modules:index' %}">🏠 Home</a> |
+    <a href="{% url 'modules:topic01_resistor' %}">Resistor Colors</a> |
+    <a href="{% url 'modules:topic01_tolerance' %}">Tolerance</a> |
+    <a href="{% url 'modules:topic01_voltage' %}">V/I/R</a> |
+    <a href="{% url 'modules:topic01_components' %}">Components</a> |
+    <a href="{% url 'modules:topic01_diagrams' %}">Diagrams</a>
+</nav>
+
+<h1>🌈 Resistor Color Bands Guide 🌈</h1>
+<p style="text-align: center; font-size: 20px;"><strong>Learn to read resistor colors like a pro!</strong></p>
+
+<h2>📏 What Does a Resistor Look Like?</h2>
+<div class="resistor-diagram">
+    <div style="position: relative; display: inline-block;">
+        <div class="resistor">
+            <div class="wire left"></div>
+            <div class="wire right"></div>
+            <div class="band band1" style="background: #8B4513;"></div>
+            <div class="band band2" style="background: #000;"></div>
+            <div class="band band3" style="background: #FF0000;"></div>
+            <div class="band band4" style="background: #FFD700;"></div>
+        </div>
+        <div class="arrow arrow1">↓</div>
+        <div class="arrow arrow2">↓</div>
+        <div class="arrow arrow3">↓</div>
+        <div class="arrow arrow4">↓</div>
+        <div class="label label1">Band 1<br>First<br>Number</div>
+        <div class="label label2">Band 2<br>Second<br>Number</div>
+        <div class="label label3">Band 3<br>Number of<br>Zeros</div>
+        <div class="label label4">Band 4<br>Tolerance<br>(±5%)</div>
+    </div>
+</div>
+
+<h2>🎨 Color Code Chart</h2>
+<div class="memory-trick">
+    <strong>Memory Trick:</strong><br>
+    <span style="font-size: 24px;">
+        <span style="color: #000;">Bad</span>
+        <span style="color: #8B4513;">Boys</span>
+        <span style="color: #FF0000;">Race</span>
+        <span style="color: #FF8C00;">Our</span>
+        <span style="color: #FFD700;">Young</span>
+        <span style="color: #008000;">Girls</span>
+        <span style="color: #0000FF;">But</span>
+        <span style="color: #8B00FF;">Violet</span>
+        <span style="color: #808080;">Generally</span>
+        <span style="color: #FFF;">Wins</span>
+    </span>
+</div>
+
+<div class="color-chart">
+    <div class="color-box" style="background: #f0f0f0;">
+        <div class="color-sample" style="background: #000;"></div>
+        <div>Black = 0</div>
+    </div>
+    <div class="color-box" style="background: #f0f0f0;">
+        <div class="color-sample" style="background: #8B4513;"></div>
+        <div>Brown = 1</div>
+    </div>
+    <div class="color-box" style="background: #f0f0f0;">
+        <div class="color-sample" style="background: #FF0000;"></div>
+        <div>Red = 2</div>
+    </div>
+    <div class="color-box" style="background: #f0f0f0;">
+        <div class="color-sample" style="background: #FF8C00;"></div>
+        <div>Orange = 3</div>
+    </div>
+    <div class="color-box" style="background: #f0f0f0;">
+        <div class="color-sample" style="background: #FFD700;"></div>
+        <div>Yellow = 4</div>
+    </div>
+    <div class="color-box" style="background: #f0f0f0;">
+        <div class="color-sample" style="background: #008000;"></div>
+        <div>Green = 5</div>
+    </div>
+    <div class="color-box" style="background: #f0f0f0;">
+        <div class="color-sample" style="background: #0000FF;"></div>
+        <div>Blue = 6</div>
+    </div>
+    <div class="color-box" style="background: #f0f0f0;">
+        <div class="color-sample" style="background: #8B00FF;"></div>
+        <div>Violet = 7</div>
+    </div>
+    <div class="color-box" style="background: #f0f0f0;">
+        <div class="color-sample" style="background: #808080;"></div>
+        <div>Gray = 8</div>
+    </div>
+    <div class="color-box" style="background: #f0f0f0;">
+        <div class="color-sample" style="background: #FFF; border: 3px solid #333;"></div>
+        <div>White = 9</div>
+    </div>
+</div>
+
+<h2>📝 Example 1: Brown-Black-Red-Gold</h2>
+<div class="example-section">
+    <div style="position: relative; display: inline-block; width: 100%;">
+        <div class="resistor" style="margin: 30px auto; display: block;">
+            <div class="wire left"></div>
+            <div class="wire right"></div>
+            <div class="band band1" style="background: #8B4513;"></div>
+            <div class="band band2" style="background: #000;"></div>
+            <div class="band band3" style="background: #FF0000;"></div>
+            <div class="band band4" style="background: #FFD700;"></div>
+        </div>
+    </div>
+
+    <div class="step">
+        <strong>Step 1:</strong> Brown = <span style="color: #8B4513; font-size: 24px;">1</span>
+    </div>
+    <div class="step">
+        <strong>Step 2:</strong> Black = <span style="font-size: 24px;">0</span>
+    </div>
+    <div class="step">
+        <strong>Step 3:</strong> Red = Add <span style="color: #FF0000; font-size: 24px;">2 zeros (00)</span>
+    </div>
+    <div class="step">
+        <strong>Step 4:</strong> Gold = <span style="color: #FFD700; font-size: 24px;">±5% accurate</span>
+    </div>
+
+    <div class="calculation">
+        1 + 0 + 00 = <span style="color: #28a745; font-size: 28px;">1,000 Ω</span><br>
+        (Also called <strong>1 KΩ</strong>)
+    </div>
+</div>
+
+<h2>📝 Example 2: Yellow-Violet-Orange-Gold</h2>
+<div class="example-section">
+    <div style="position: relative; display: inline-block; width: 100%;">
+        <div class="resistor" style="margin: 30px auto; display: block;">
+            <div class="wire left"></div>
+            <div class="wire right"></div>
+            <div class="band band1" style="background: #FFD700;"></div>
+            <div class="band band2" style="background: #8B00FF;"></div>
+            <div class="band band3" style="background: #FF8C00;"></div>
+            <div class="band band4" style="background: #FFD700;"></div>
+        </div>
+    </div>
+
+    <div class="step">
+        <strong>Step 1:</strong> Yellow = <span style="color: #FFD700; font-size: 24px;">4</span>
+    </div>
+    <div class="step">
+        <strong>Step 2:</strong> Violet = <span style="color: #8B00FF; font-size: 24px;">7</span>
+    </div>
+    <div class="step">
+        <strong>Step 3:</strong> Orange = Add <span style="color: #FF8C00; font-size: 24px;">3 zeros
+            (000)</span>
+    </div>
+    <div class="step">
+        <strong>Step 4:</strong> Gold = <span style="color: #FFD700; font-size: 24px;">±5% accurate</span>
+    </div>
+
+    <div class="calculation">
+        4 + 7 + 000 = <span style="color: #28a745; font-size: 28px;">47,000 Ω</span><br>
+        (Also called <strong>47 KΩ</strong>)
+    </div>
+</div>
+
+<h2>💡 Quick Tips</h2>
+<div class="tip-box">
+    <p><strong>✅ How to know which end to start from:</strong></p>
+    <ul style="font-size: 18px;">
+        <li>Start from the end with bands closer together</li>
+        <li>OR start from the end WITHOUT gold or silver</li>
+        <li>Gold and Silver are ALWAYS the last band</li>
+    </ul>
+</div>
+
+<div class="tip-box">
+    <p><strong>🎯 What the last band means:</strong></p>
+    <ul style="font-size: 18px;">
+        <li><strong style="color: #FFD700;">Gold</strong> = ±5% tolerance (Good!)</li>
+        <li><strong style="color: #C0C0C0;">Silver</strong> = ±10% tolerance (OK)</li>
+        <li><strong>No band</strong> = ±20% tolerance (Less accurate)</li>
+    </ul>
+</div>
+
+<h2>🎮 Practice Challenge!</h2>
+<div class="tip-box" style="background: #e7f3ff; border-color: #667eea;">
+    <p style="font-size: 18px;">Try reading these resistors:</p>
+    <ol style="font-size: 16px;">
+        <li><strong>Red-Red-Brown-Gold</strong> = ?</li>
+        <li><strong>Brown-Green-Orange-Gold</strong> = ?</li>
+        <li><strong>Orange-Orange-Red-Gold</strong> = ?</li>
+    </ol>
+    <p style="margin-top: 20px;"><em>Hint: Use the color chart and follow the 4 steps!</em></p>
+</div>
+
+<div
+    style="text-align: center; margin-top: 30px; padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+    <h3>Remember: Practice makes perfect! 🌟</h3>
+    <p>The more resistors you read, the easier it becomes!</p>
+</div>
+{% endblock %}

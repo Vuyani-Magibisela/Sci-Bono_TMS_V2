@@ -1,0 +1,525 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Distance Warning System Project{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/module03_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+{% include 'modules/topic03/nav_snippet.html' %}
+
+<div class="project-header">
+    <h1 style="color: white; margin: 0;">🚨 Final Project: Distance Warning System</h1>
+    <p style="font-size: 24px; margin: 10px 0;">Build a Parking Sensor Like in Real Cars!</p>
+</div>
+
+<h2>🎯 Project Overview</h2>
+<div class="concept-box">
+    <p><strong>Build a complete distance warning system that:</strong></p>
+    <ul style="font-size: 18px;">
+        <li>✅ Measures distance to obstacles using ultrasonic sensor</li>
+        <li>✅ Shows 3 different warning levels with colored LEDs</li>
+        <li>✅ Beeps faster as objects get closer (like real parking sensors!)</li>
+    </ul>
+    <p style="margin-top: 20px; font-size: 20px;"><strong>Just like in cars, but YOU built it! 🚗</strong></p>
+</div>
+
+<h2>🎨 Project Features</h2>
+<div class="feature-grid">
+    <div class="feature-card">
+        <h3 style="color: #28a745;">🟢 Green Zone</h3>
+        <p><strong>Distance: > 50cm</strong></p>
+        <p>✅ Safe to move</p>
+        <p>🔕 No beeping</p>
+        <p>Green LED ON</p>
+    </div>
+    <div class="feature-card">
+        <h3 style="color: #ffc107;">🟡 Yellow Zone</h3>
+        <p><strong>Distance: 20-50cm</strong></p>
+        <p>⚠️ Caution needed</p>
+        <p>🔊 Slow beeping (1 per second)</p>
+        <p>Yellow LED ON</p>
+    </div>
+    <div class="feature-card">
+        <h3 style="color: #dc3545;">🔴 Red Zone</h3>
+        <p><strong>Distance: < 20cm</strong>
+        </p>
+        <p>🛑 Stop immediately!</p>
+        <p>🔊🔊 Fast beeping (5 per second)</p>
+        <p>Red LED ON</p>
+    </div>
+</div>
+
+<h2>📦 Parts You'll Need</h2>
+<div class="parts-list">
+    <h3>Components:</h3>
+    <ul>
+        <li>1× Arduino Uno</li>
+        <li>1× HC-SR04 Ultrasonic Sensor</li>
+        <li>1× Green LED</li>
+        <li>1× Yellow LED</li>
+        <li>1× Red LED</li>
+        <li>3× 220Ω Resistors (for LEDs)</li>
+        <li>1× Piezo Buzzer (active or passive)</li>
+        <li>1× Breadboard</li>
+        <li>Jumper wires</li>
+    </ul>
+</div>
+
+<h2>🔌 Complete Circuit Diagram</h2>
+<div class="circuit-diagram">
+    <h3 style="color: #667eea;">Distance Warning System Wiring</h3>
+    <svg width="700" height="600" style="max-width: 100%; background: white;">
+        <!-- Arduino -->
+        <rect x="30" y="200" width="160" height="250" fill="#667eea" stroke="#333" stroke-width="3" rx="5" />
+        <text x="110" y="240" fill="white" font-size="20" text-anchor="middle" font-weight="bold">ARDUINO</text>
+
+        <!-- Pins -->
+        <circle cx="190" cy="270" r="4" fill="#FFD700" />
+        <text x="210" y="275" font-size="12" font-weight="bold">Pin 9 (Trig)</text>
+        <circle cx="190" cy="295" r="4" fill="#0066cc" />
+        <text x="210" y="300" font-size="12" font-weight="bold">Pin 10 (Echo)</text>
+
+        <circle cx="190" cy="325" r="4" fill="#28a745" />
+        <text x="210" y="330" font-size="12" font-weight="bold">Pin 2 (Green)</text>
+        <circle cx="190" cy="350" r="4" fill="#ffc107" />
+        <text x="210" y="355" font-size="12" font-weight="bold">Pin 3 (Yellow)</text>
+        <circle cx="190" cy="375" r="4" fill="#dc3545" />
+        <text x="210" y="380" font-size="12" font-weight="bold">Pin 4 (Red)</text>
+
+        <circle cx="190" cy="405" r="4" fill="#8B00FF" />
+        <text x="210" y="410" font-size="12" font-weight="bold">Pin 11 (Buzzer)</text>
+
+        <circle cx="190" cy="435" r="4" fill="#FF0000" />
+        <text x="210" y="440" font-size="12" font-weight="bold">5V</text>
+
+        <circle cx="110" cy="470" r="4" fill="#000" />
+        <text x="110" y="495" font-size="12" text-anchor="middle" font-weight="bold">GND</text>
+
+        <!-- Ultrasonic Sensor -->
+        <rect x="450" y="100" width="120" height="80" fill="#4CAF50" stroke="#333" stroke-width="3" rx="5" />
+        <text x="510" y="135" fill="white" font-size="16" text-anchor="middle" font-weight="bold">HC-SR04</text>
+        <circle cx="480" cy="160" r="12" fill="#FFD700" />
+        <circle cx="540" cy="160" r="12" fill="#FFD700" />
+
+        <!-- LEDs -->
+        <circle cx="450" cy="280" r="15" fill="#28a745" stroke="#333" stroke-width="2" />
+        <text x="420" y="285" font-size="12" font-weight="bold">Green</text>
+        <rect x="440" y="310" width="20" height="10" fill="#F4A460" stroke="#333" stroke-width="1" />
+        <text x="415" y="320" font-size="10">220Ω</text>
+
+        <circle cx="450" cy="370" r="15" fill="#ffc107" stroke="#333" stroke-width="2" />
+        <text x="420" y="375" font-size="12" font-weight="bold">Yellow</text>
+        <rect x="440" y="400" width="20" height="10" fill="#F4A460" stroke="#333" stroke-width="1" />
+        <text x="415" y="410" font-size="10">220Ω</text>
+
+        <circle cx="450" cy="460" r="15" fill="#dc3545" stroke="#333" stroke-width="2" />
+        <text x="425" y="465" font-size="12" font-weight="bold">Red</text>
+        <rect x="440" y="490" width="20" height="10" fill="#F4A460" stroke="#333" stroke-width="1" />
+        <text x="415" y="500" font-size="10">220Ω</text>
+
+        <!-- Buzzer -->
+        <circle cx="550" cy="380" r="25" fill="#8B00FF" stroke="#333" stroke-width="3" />
+        <text x="550" y="390" fill="white" font-size="14" text-anchor="middle" font-weight="bold">BZ</text>
+        <text x="550" y="425" font-size="12" text-anchor="middle" font-weight="bold">Buzzer</text>
+
+        <!-- Simplified wiring (some connections) -->
+        <!-- Sensor connections -->
+        <line x1="190" y1="270" x2="450" y2="150" stroke="#FFD700" stroke-width="2" />
+        <line x1="190" y1="295" x2="540" y2="150" stroke="#0066cc" stroke-width="2" />
+
+        <!-- LED connections (simplified) -->
+        <line x1="190" y1="325" x2="435" y2="280" stroke="#28a745" stroke-width="2" />
+        <line x1="190" y1="350" x2="435" y2="370" stroke="#ffc107" stroke-width="2" />
+        <line x1="190" y1="375" x2="435" y2="460" stroke="#dc3545" stroke-width="2" />
+
+        <!-- Buzzer connection -->
+        <line x1="190" y1="405" x2="525" y2="380" stroke="#8B00FF" stroke-width="2" />
+
+        <!-- Note -->
+        <text x="350" y="570" font-size="14" text-anchor="middle" fill="#666">
+            All GND connections go to common ground (not shown for clarity)
+        </text>
+    </svg>
+</div>
+
+<h2>🔧 Wiring Guide</h2>
+<table>
+    <tr>
+        <th>Component</th>
+        <th>Pin</th>
+        <th>Arduino Connection</th>
+    </tr>
+    <tr>
+        <td><strong>HC-SR04</strong></td>
+        <td>VCC</td>
+        <td>5V</td>
+    </tr>
+    <tr>
+        <td></td>
+        <td>Trig</td>
+        <td>Pin 9</td>
+    </tr>
+    <tr>
+        <td></td>
+        <td>Echo</td>
+        <td>Pin 10</td>
+    </tr>
+    <tr>
+        <td></td>
+        <td>GND</td>
+        <td>GND</td>
+    </tr>
+    <tr>
+        <td><strong>Green LED</strong></td>
+        <td>Positive (long leg)</td>
+        <td>Pin 2</td>
+    </tr>
+    <tr>
+        <td></td>
+        <td>Negative (short leg)</td>
+        <td>220Ω resistor → GND</td>
+    </tr>
+    <tr>
+        <td><strong>Yellow LED</strong></td>
+        <td>Positive (long leg)</td>
+        <td>Pin 3</td>
+    </tr>
+    <tr>
+        <td></td>
+        <td>Negative (short leg)</td>
+        <td>220Ω resistor → GND</td>
+    </tr>
+    <tr>
+        <td><strong>Red LED</strong></td>
+        <td>Positive (long leg)</td>
+        <td>Pin 4</td>
+    </tr>
+    <tr>
+        <td></td>
+        <td>Negative (short leg)</td>
+        <td>220Ω resistor → GND</td>
+    </tr>
+    <tr>
+        <td><strong>Buzzer</strong></td>
+        <td>Positive (+)</td>
+        <td>Pin 11</td>
+    </tr>
+    <tr>
+        <td></td>
+        <td>Negative (-)</td>
+        <td>GND</td>
+    </tr>
+</table>
+
+<h2>💻 Complete Arduino Code</h2>
+<div class="code-box">
+    <pre><code>// ===== DISTANCE WARNING SYSTEM =====
+// Parking Sensor Project
+
+// Pin Definitions
+const int trigPin = 9;       // Ultrasonic Trigger
+const int echoPin = 10;      // Ultrasonic Echo
+const int ledGreen = 2;      // Green LED (Safe)
+const int ledYellow = 3;     // Yellow LED (Caution)
+const int ledRed = 4;        // Red LED (Danger)
+const int buzzerPin = 11;    // Buzzer
+
+// Variables
+long duration;
+int distance;
+
+void setup() {
+  // Set pin modes
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  pinMode(ledGreen, OUTPUT);
+  pinMode(ledYellow, OUTPUT);
+  pinMode(ledRed, OUTPUT);
+  pinMode(buzzerPin, OUTPUT);
+  
+  // Start serial monitor
+  Serial.begin(9600);
+  Serial.println("=== Distance Warning System Started ===");
+  
+  // Test LEDs and buzzer on startup
+  testSystem();
+}
+
+void loop() {
+  // Measure distance
+  distance = measureDistance();
+  
+  // Print distance
+  Serial.print("Distance: ");
+  Serial.print(distance);
+  Serial.print(" cm | Status: ");
+  
+  // Determine warning level and act accordingly
+  if (distance > 50) {
+    // GREEN ZONE - Safe
+    greenZone();
+  } 
+  else if (distance >= 20 && distance <= 50) {
+    // YELLOW ZONE - Caution
+    yellowZone();
+  } 
+  else if (distance < 20 && distance > 0) {
+    // RED ZONE - Danger!
+    redZone();
+  }
+  else {
+    // Invalid reading (too far or error)
+    allOff();
+    Serial.println("OUT OF RANGE");
+  }
+  
+  delay(100);  // Small delay between readings
+}
+
+// Function to measure distance
+int measureDistance() {
+  // Clear trigger pin
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  
+  // Send 10us pulse
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+  
+  // Read echo pin
+  duration = pulseIn(echoPin, HIGH, 30000);  // Timeout after 30ms
+  
+  // Calculate distance
+  int dist = duration * 0.0343 / 2;
+  
+  return dist;
+}
+
+// GREEN ZONE - Safe, no warning
+void greenZone() {
+  digitalWrite(ledGreen, HIGH);
+  digitalWrite(ledYellow, LOW);
+  digitalWrite(ledRed, LOW);
+  noTone(buzzerPin);  // No beeping
+  
+  Serial.println("SAFE (Green)");
+}
+
+// YELLOW ZONE - Caution, slow beeps
+void yellowZone() {
+  digitalWrite(ledGreen, LOW);
+  digitalWrite(ledYellow, HIGH);
+  digitalWrite(ledRed, LOW);
+  
+  // Beep slowly (1 time per second)
+  tone(buzzerPin, 2000);  // 2kHz tone
+  delay(100);             // Beep for 100ms
+  noTone(buzzerPin);
+  
+  Serial.println("CAUTION (Yellow)");
+}
+
+// RED ZONE - Danger, fast beeps
+void redZone() {
+  digitalWrite(ledGreen, LOW);
+  digitalWrite(ledYellow, LOW);
+  digitalWrite(ledRed, HIGH);
+  
+  // Beep rapidly (5 times per second)
+  tone(buzzerPin, 2500);  // Higher pitch for urgency
+  delay(100);
+  noTone(buzzerPin);
+  delay(100);
+  
+  Serial.println("DANGER (Red)");
+}
+
+// Turn everything off
+void allOff() {
+  digitalWrite(ledGreen, LOW);
+  digitalWrite(ledYellow, LOW);
+  digitalWrite(ledRed, LOW);
+  noTone(buzzerPin);
+}
+
+// Test function - runs on startup
+void testSystem() {
+  Serial.println("Testing system...");
+  
+  // Test each LED
+  digitalWrite(ledGreen, HIGH);
+  delay(300);
+  digitalWrite(ledGreen, LOW);
+  
+  digitalWrite(ledYellow, HIGH);
+  delay(300);
+  digitalWrite(ledYellow, LOW);
+  
+  digitalWrite(ledRed, HIGH);
+  delay(300);
+  digitalWrite(ledRed, LOW);
+  
+  // Test buzzer
+  tone(buzzerPin, 2000);
+  delay(300);
+  noTone(buzzerPin);
+  
+  Serial.println("System ready!");
+  delay(500);
+}
+</code></pre>
+</div>
+
+<h2>🧪 Testing Your Distance Warning System</h2>
+<div class="step-box">
+    <h3>Step 1: Upload and Check Serial Monitor</h3>
+    <ol style="font-size: 16px;">
+        <li>Upload the code to Arduino</li>
+        <li>Open Serial Monitor (Tools → Serial Monitor)</li>
+        <li>Watch for startup test (LEDs should flash, buzzer beeps)</li>
+        <li>Should see "System ready!" message</li>
+    </ol>
+</div>
+
+<div class="step-box">
+    <h3>Step 2: Test Green Zone (Safe)</h3>
+    <ol style="font-size: 16px;">
+        <li>Hold your hand far from sensor (> 50cm)</li>
+        <li>Green LED should be ON</li>
+        <li>No buzzer sound</li>
+        <li>Serial Monitor shows "SAFE (Green)"</li>
+    </ol>
+</div>
+
+<div class="step-box">
+    <h3>Step 3: Test Yellow Zone (Caution)</h3>
+    <ol style="font-size: 16px;">
+        <li>Move hand closer (20-50cm range)</li>
+        <li>Yellow LED should be ON</li>
+        <li>Buzzer beeps slowly (1 per second)</li>
+        <li>Serial Monitor shows "CAUTION (Yellow)"</li>
+    </ol>
+</div>
+
+<div class="step-box">
+    <h3>Step 4: Test Red Zone (Danger)</h3>
+    <ol style="font-size: 16px;">
+        <li>Move hand very close (< 20cm)</li>
+        <li>Red LED should be ON</li>
+        <li>Buzzer beeps rapidly (5 per second)</li>
+        <li>Serial Monitor shows "DANGER (Red)"</li>
+    </ol>
+</div>
+
+<h2>🐛 Troubleshooting</h2>
+<div class="requirements-box">
+    <h4>Problem: Distance readings are wrong</h4>
+    <ul style="font-size: 16px;">
+        <li>Check sensor is facing flat surface (not cloth or foam)</li>
+        <li>Verify Trig and Echo pins are correct</li>
+        <li>Make sure sensor is powered (VCC to 5V)</li>
+        <li>Check all GND connections are secure</li>
+    </ul>
+
+    <h4 style="margin-top: 20px;">Problem: LEDs don't light up</h4>
+    <ul style="font-size: 16px;">
+        <li>Check LED polarity (long leg = positive)</li>
+        <li>Verify resistors are in series with LEDs</li>
+        <li>Test LEDs individually with a simple blink sketch</li>
+    </ul>
+
+    <h4 style="margin-top: 20px;">Problem: Buzzer doesn't beep</h4>
+    <ul style="font-size: 16px;">
+        <li>Check buzzer polarity (+ to pin 11, - to GND)</li>
+        <li>Try active buzzer instead of passive (or vice versa)</li>
+        <li>Verify pin 11 is set as OUTPUT</li>
+    </ul>
+</div>
+
+<h2>🚀 Extension Challenges</h2>
+<div class="challenge-box">
+    <h3>Challenge 1: Variable Beep Speed</h3>
+    <p>Make beeping speed proportional to distance:</p>
+    <ul>
+        <li>Closer = faster beeps</li>
+        <li>Use map() function to convert distance to delay time</li>
+    </ul>
+</div>
+
+<div class="challenge-box">
+    <h3>Challenge 2: Add More Warning Zones</h3>
+    <p>Add 2 more LEDs for 5 zones total:</p>
+    <ul>
+        <li>0-10cm: Red + very fast beeping</li>
+        <li>10-20cm: Orange + fast beeping</li>
+        <li>20-40cm: Yellow + medium beeping</li>
+        <li>40-60cm: Light blue + slow beeping</li>
+        <li>60+cm: Green + no beeping</li>
+    </ul>
+</div>
+
+<div class="challenge-box">
+    <h3>Challenge 3: Add LCD Display</h3>
+    <p>Show distance on an LCD screen:</p>
+    <ul>
+        <li>Display actual distance in centimeters</li>
+        <li>Show warning level message</li>
+        <li>Add visual bar graph on LCD</li>
+    </ul>
+</div>
+
+<div class="challenge-box">
+    <h3>Challenge 4: Servo Indicator</h3>
+    <p>Add a servo as a distance gauge:</p>
+    <ul>
+        <li>Far away → servo at 0°</li>
+        <li>Very close → servo at 180°</li>
+        <li>Use map() to convert distance to angle</li>
+    </ul>
+</div>
+
+<div class="challenge-box">
+    <h3>Challenge 5: Two-Direction Sensor</h3>
+    <p>Add a second ultrasonic sensor for front AND back:</p>
+    <ul>
+        <li>Monitor both directions</li>
+        <li>Show which direction has obstacle</li>
+        <li>Different buzzer patterns for front vs back</li>
+    </ul>
+</div>
+
+<h2>📊 Expected Behavior Summary</h2>
+<div class="behavior-card">
+    <h4 style="color: #28a745;">✅ Green Zone (> 50cm)</h4>
+    <p>Safe to move freely. Green LED on, no buzzer.</p>
+</div>
+
+<div class="behavior-card">
+    <h4 style="color: #ffc107;">⚠️ Yellow Zone (20-50cm)</h4>
+    <p>Caution needed. Yellow LED on, buzzer beeps once per second.</p>
+</div>
+
+<div class="behavior-card">
+    <h4 style="color: #dc3545;">🛑 Red Zone (< 20cm)</h4>
+            <p>Danger! Stop moving! Red LED on, buzzer beeps rapidly (5 per second).</p>
+</div>
+
+<div
+    style="text-align: center; margin-top: 30px; padding: 25px; background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; border-radius: 15px;">
+    <h2 style="margin: 0;">🎉 Congratulations!</h2>
+    <h3 style="margin: 10px 0;">You've completed the Motors & Movement Module!</h3>
+    <p style="font-size: 20px; margin: 15px 0;">You now have the skills to:</p>
+    <p style="font-size: 18px;">✅ Control servo motors with precision<br>
+        ✅ Drive DC motors safely with motor drivers<br>
+        ✅ Measure distances with ultrasonic sensors<br>
+        ✅ Build complete warning systems!</p>
+    <p style="font-size: 22px; margin-top: 20px; font-weight: bold;">Ready for the next module?</p>
+    <a href="{% url 'modules:index' %}"
+        style="color: #FFD700; font-size: 20px; font-weight: bold; text-decoration: underline;">Return to Main
+        Menu →</a>
+</div>
+{% endblock %}
